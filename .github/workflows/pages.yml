@@ -1,7 +1,7 @@
 name: Quality and Pages
 on:
   push:
-    branches: [main, pixel-rc2]
+    branches: [main, carnival-rc3]
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,7 +20,7 @@ jobs:
           node-version: '22'
       - run: npm test
       - run: python build-standalone.py && git diff --exit-code -- JUGAR.html
-      - run: node --check src/premium-art.js && node --check src/art.js && node --check src/main.js && node --check src/audio.js && node --check src/deluxe.js && node --check src/controls.js && node --check src/engine.js && node --check sw.js
+      - run: node --check src/carnival.js && node --check src/premium-art.js && node --check src/art.js && node --check src/main.js && node --check src/audio.js && node --check src/deluxe.js && node --check src/controls.js && node --check src/engine.js && node --check sw.js
       - name: Real Canvas smoke test (Chrome)
         run: |
           python -m http.server 8080 > /tmp/cosmic-http.log 2>&1 &
@@ -82,7 +82,7 @@ jobs:
         run: python build-release.py
       - uses: actions/upload-artifact@v4
         with:
-          name: COSMIC-CARNIVAL-404-1.0.0-rc.2
+          name: COSMIC-CARNIVAL-404-1.0.0-rc.3
           path: dist/
       - uses: actions/configure-pages@v5
         if: github.ref == 'refs/heads/main'
