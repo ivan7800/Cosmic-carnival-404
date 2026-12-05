@@ -1,7 +1,7 @@
 name: Quality and Pages
 on:
   push:
-    branches: [main, release-rc1]
+    branches: [main, pixel-rc2]
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,7 +20,7 @@ jobs:
           node-version: '22'
       - run: npm test
       - run: python build-standalone.py && git diff --exit-code -- JUGAR.html
-      - run: node --check src/art.js && node --check src/main.js && node --check src/audio.js && node --check src/deluxe.js && node --check src/controls.js && node --check src/engine.js && node --check sw.js
+      - run: node --check src/premium-art.js && node --check src/art.js && node --check src/main.js && node --check src/audio.js && node --check src/deluxe.js && node --check src/controls.js && node --check src/engine.js && node --check sw.js
       - name: Real Canvas smoke test (Chrome)
         run: |
           python -m http.server 8080 > /tmp/cosmic-http.log 2>&1 &
@@ -30,6 +30,15 @@ jobs:
           google-chrome --headless --no-sandbox --disable-dev-shm-usage --virtual-time-budget=12000 --dump-dom http://127.0.0.1:8080/tests/render.html > /tmp/cosmic-smoke.html
           cat /tmp/cosmic-smoke.html
           grep -q 'data-result="pass"' /tmp/cosmic-smoke.html
+      - name: Verify all 86 real sprites and capture visual sheet
+        run: |
+          mkdir -p dist
+          python -m http.server 8086 > /tmp/cosmic-gallery.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8086/tests/gallery.html >/dev/null && break; sleep 1; done
+          node tests/chrome-wait.mjs http://127.0.0.1:8086/tests/gallery.html
+          google-chrome --headless --no-sandbox --disable-dev-shm-usage --virtual-time-budget=10000 --window-size=1280,1400 --screenshot=dist/SPRITES-RC2.png http://127.0.0.1:8086/tests/gallery.html
       - name: Smoke test actual menu
         run: |
           python -m http.server 8081 > /tmp/cosmic-menu-http.log 2>&1 &
@@ -73,7 +82,7 @@ jobs:
         run: python build-release.py
       - uses: actions/upload-artifact@v4
         with:
-          name: COSMIC-CARNIVAL-404-1.0.0-rc.1
+          name: COSMIC-CARNIVAL-404-1.0.0-rc.2
           path: dist/
       - uses: actions/configure-pages@v5
         if: github.ref == 'refs/heads/main'

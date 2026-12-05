@@ -45,3 +45,8 @@
 ## 1.0.0-rc.1 — Complete Edition
 - Ajuste de Historia Relax, reintento de mundo, resumen de partida, foco al reanudar, mejora del menú móvil.
 - Validación de las 24 pistas, matriz de equilibrio sin invulnerabilidad, ZIP reproducible y suma SHA-256.
+
+## 1.0.0-rc.2 — Pixel Art Premium
+- Eight distinct raster ship designs, 60 individual enemy forms, 18 boss ornament sets, 12 environmental landmarks across 36 sectors.
+- New bells, projectiles, particles, gold-trim HUD and menu. Cached pixel runs; no gameplay or audio changes.
+- Full roster render verification and screenshot artifact.
