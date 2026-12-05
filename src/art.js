@@ -1,5 +1,5 @@
 import {W,H,PHASES,SHIPS,ENEMIES,BOSSES,WORLDS,BOSS_PROFILES} from './engine.js';
-import {premiumShip,premiumEnemy,premiumScenery,premiumBell,premiumFx,premiumShot,premiumBossFinish} from './premium-art.js';
+import {premiumShip,premiumEnemy,premiumScenery,premiumBell,premiumFx,premiumShot,premiumBoss} from './premium-art.js';
 // Original hand-authored pixel clusters, 480 x 270 logical pixels.
 const ink='#241c3d';
 const sets=[
@@ -26,27 +26,7 @@ function sprite(c,name,x,y,scale,angle,frame=0){c.save();c.translate(Math.round(
 function newShip(c,q,h,t=0){premiumShip(c,q,h,t)}
 function newEnemy(c,e,h){premiumEnemy(c,e,h)}
 function miniboss(c,b){const x=b.x,y=b.y,r=b.r,d=BOSSES[b.kind],w=WORLDS[d.world],col=d.world===0?(b.kind===0?'#e7ab62':'#6dc8de'):w.palette[3];disk(c,x,y,r+3,r+3,ink);disk(c,x,y,r,r,col);disk(c,x-5,y-7,r*.65,r*.58,'#fff1cd');for(let i=0;i<6;i++){const a=b.t+i*Math.PI/3;disk(c,x+Math.cos(a)*(r+7),y+Math.sin(a)*(r+7),7,7,ink);disk(c,x+Math.cos(a)*(r+7),y+Math.sin(a)*(r+7),5,5,col)}for(const s of [-1,1]){disk(c,x+s*10,y-4,6,8,ink);disk(c,x+s*10-1,y-6,3,4,'#fff4d0')}box(c,x-10,y+9,20,7,'#b45277');rect(c,x-7,y+10,14,2,'#fff2cd');if(d.world>0)motif(c,w.theme,x,y-r+8,worldPalette(w),d.id,b.t)}
-function legendary(c,b){if(b.kind===2){duke(c,b);premiumBossFinish(c,b);return}const d=BOSSES[b.kind],p=BOSS_PROFILES[b.kind],col=WORLDS[d.world].palette[3],light='#fff0cc',shade='#503257',r=b.r,t=b.t,hot=b.rage?'#ff7799':col;c.save();c.translate(Math.round(b.x),Math.round(b.y));const D=(x,y,a,z,k=hot)=>disk(c,x,y,a,z,k),R=(x,y,w,h,k=hot)=>rect(c,x,y,w,h,k),B=(x,y,w,h,k=hot)=>box(c,x,y,w,h,k);
-const eye=(x,y)=>{D(x,y,7,9,ink);D(x-1,y-2,4,5,light);R(x-3,y-4,2,2,'#fff')};const face=(y=0)=>{eye(-10,y);eye(10,y);B(-9,y+13,18,6,shade);R(-6,y+14,12,2,light)};
-switch(p.shape){
-case'barquillo':for(let k=0;k<4;k++){B(-25+k*2,-25+k*13,50-k*4,15,k%2?light:hot);for(let z=-20;z<20;z+=8)R(z,-23+k*13,2,10,shade)}face(-4);break;
-case'burbuja':D(0,0,r,r,ink);D(0,0,r-3,r-3,hot);D(-9,-12,13,9,light);for(let k=0;k<6;k++){let a=t+k*Math.PI/3;D(Math.cos(a)*34,Math.sin(a)*30,7,7,light)}face(1);break;
-case'pulpo':D(0,-12,27,24,ink);D(0,-13,24,21);for(let k=0;k<8;k++){let x=-28+k*8;for(let z=0;z<5;z++){let xx=x+Math.sin(t*5+k+z*.8)*5;D(xx,7+z*6,5,6,shade);D(xx,6+z*6,3,4,hot)}}face(-12);break;
-case'vendaval':D(0,0,20,20,ink);for(let k=0;k<4;k++){let a=t*3+k*Math.PI/2;D(Math.cos(a)*30,Math.sin(a)*30,14,9,shade);D(Math.cos(a)*28,Math.sin(a)*28,11,6,hot)}D(0,0,17,17);face(-4);break;
-case'candelabro':B(-27,18,54,9,shade);for(let k=-1;k<=1;k++){B(k*20-6,-23-Math.abs(k)*4,12,42,light);D(k*20,-32-Math.abs(k)*4,6,9+Math.sin(t*8+k)*2,'#ffae60');D(k*20,-32-Math.abs(k)*4,3,5,'#fff3ad')}face(-3);break;
-case'medianoche':D(0,-9,27,27,ink);D(0,-9,24,24);for(let k=0;k<7;k++)D(-24+k*8,21+Math.sin(t*4+k)*5,6,10);for(let k=0;k<3;k++)B(-19+k*15,-40+(k%2)*4,10,13,'#ffcf76');face(-8);break;
-case'semaforo':B(-18,-35,36,68,shade);for(let k=0;k<3;k++){D(0,-23+k*22,10,10,ink);D(0,-23+k*22,7,7,['#ff7896','#ffd26d','#92e2b0'][k]);if(Math.floor(t*4)%3===k)D(-2,-25+k*22,3,3,light)}B(-36,-7,15,12);B(21,-7,15,12);break;
-case'tambor':D(0,0,31,25,ink);D(0,0,28,22);B(-26,-13,52,29,hot);for(let k=-20;k<25;k+=10)R(k,-12,3,27,light);D(0,-16,27,11,light);eye(-9,-17);eye(9,-17);break;
-case'orbita':D(0,0,26,26,ink);D(0,0,23,23);for(let k=0;k<36;k++){let a=k*Math.PI/18;R(Math.cos(a)*39-2,Math.sin(a)*13-2,4,4,light)}for(let k=0;k<3;k++){let a=t+k*2.094;D(Math.cos(a)*36,Math.sin(a)*30,6,6,'#a5e8d1')}face(-4);break;
-case'regadera':B(-23,-19,42,47);D(-25,-5,15,19,ink);D(-25,-5,10,14,shade);B(19,-17,20,12);B(31,-22,13,20,light);B(-18,-24,31,7,shade);face(-3);break;
-case'espejo':for(let k=-1;k<=1;k+=2){D(k*17,0,18,31,ink);D(k*17,0,15,28,hot);R(k*17-6,-17,3,22,light);eye(k*17,0)}B(-10,22,20,6,shade);break;
-case'trapecio':B(-31,-39,62,7,light);for(let k of [-1,1])R(k*19,-32,3,25,shade);D(0,6,24,25,ink);D(0,6,21,22);for(let k of [-1,1])D(k*28,2+Math.sin(t*4)*7,8,8,light);face(2);break;
-case'cuerda':B(-23,-24,46,48);B(-16,-42,32,18,shade);B(-36,-13,12,30,light);B(24,-13,12,30,light);for(let k of [-1,1])B(k*17-7,24,14,12,shade);B(24,-30,10,9,light);face(-5);break;
-case'fosil':D(0,7,33,23,ink);D(0,7,30,20);D(19,-15,22,20,hot);B(16,-9,23,9,shade);for(let k=0;k<5;k++)R(17+k*4,-8,2,5,light);eye(17,-19);for(let k=0;k<5;k++)D(-24+k*9,-12,5,8,light);break;
-case'reloj':D(0,0,34,34,ink);D(0,0,30,30,hot);D(0,0,24,24,light);for(let k=0;k<12;k++){let a=k*Math.PI/6;R(Math.cos(a)*21-1,Math.sin(a)*21-1,3,3,shade)}for(let k=0;k<18;k++){let a=t*.8;R(Math.cos(a)*k,Math.sin(a)*k,2,2,ink)}eye(-10,4);eye(10,4);break;
-case'luna':D(0,0,34,34,ink);D(0,0,31,31,hot);D(16,-9,25,25,shade);D(17,-11,21,21,'#30244f');eye(-12,-7);B(-16,11,17,7,light);for(let k=0;k<4;k++){let a=t+k*1.57;D(Math.cos(a)*40,Math.sin(a)*36,4,4,light)}break;
-case'caos':for(let k=0;k<12;k++){let a=t*.8+k*Math.PI/6;D(Math.cos(a)*37,Math.sin(a)*37,12,12,shade);D(Math.cos(a)*37,Math.sin(a)*37,8,8,k%2?light:hot)}D(0,0,33,33,ink);D(0,0,29,29,hot);for(let k=0;k<3;k++)B(-23+k*18,-39,12,16,light);face(-6);D(0,23,9,5,light);break;
-}if(b.flash>0){for(let i=0;i<8;i++){let a=i*Math.PI/4;R(Math.cos(a)*(r+9)-2,Math.sin(a)*(r+9)-2,5,5,light)}}c.restore();premiumBossFinish(c,b)}
+function legendary(c,b){premiumBoss(c,b)}
 function groundArt(c,e){const x=e.x,y=e.y;disk(c,x,y+4,15,8,'#252440');box(c,x-12,y-8,24,16,e.type==='bunker'?'#9ba6c8':'#5cbcb1');box(c,x-5,y-12,10,10,e.type==='relay'?'#d8b2ff':'#efd491');rect(c,x-2,y-14,4,8,'#fef4d4');rect(c,x-12,y+11,24*e.hp/e.max,2,'#a5e8d1')}
 function drawPilot(c,q,h,t){if(!q)return;if(q.hp<=0){const p=q.p;disk(c,p.x,p.y,11,11,'#30244f');disk(c,p.x,p.y,9,9,'#80638d');rect(c,p.x-6,p.y-2,12,4,'#ffe9a7');rect(c,p.x-2,p.y-6,4,12,'#ffe9a7');box(c,p.x-13,p.y+15,26,4,'#46345e');rect(c,p.x-12,p.y+16,24*q.rescue/2,2,'#8de6ca');return}const p=q.p;if(p.inv<=0||Math.floor(t*14)%2===0)newShip(c,q,h,t);if(q.shield>0){for(let i=0;i<12;i++){const a=i*Math.PI/6+t;rect(c,p.x+Math.cos(a)*22,p.y+Math.sin(a)*22,2,2,'#9de9ef')}}if(q.boost>0)rect(c,p.x-2,p.y+16,4,6,'#fff5b4')}
 function cloud(c,x,y,s,p){const a=p.far,b=p.lit,d=p.sky[4];rect(c,x+4*s,y+8*s,43*s,7*s,a);rect(c,x,y+5*s,50*s,7*s,b);rect(c,x+7*s,y+1*s,15*s,8*s,b);rect(c,x+19*s,y-4*s,17*s,13*s,b);rect(c,x+33*s,y+2*s,11*s,7*s,b);rect(c,x+21*s,y-3*s,10*s,3*s,d);rect(c,x+7*s,y+3*s,9*s,2*s,d);rect(c,x+4*s,y+11*s,38*s,2*s,a)}

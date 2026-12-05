@@ -18,6 +18,7 @@ class PixelTile{
  gear(x,y,r,col){for(let i=0;i<8;i++){const a=i*Math.PI/4;this.rect(x+Math.cos(a)*r-2,y+Math.sin(a)*r-2,4,4,PX_INK);this.rect(x+Math.cos(a)*r-1,y+Math.sin(a)*r-1,2,2,col)}this.jewel(x,y,r,r,col);this.oval(x,y,Math.max(2,r*.46),Math.max(2,r*.46),PX_INK);this.oval(x,y,Math.max(1,r*.28),Math.max(1,r*.28),PX_GOLD)}
  runs(){const r=[];for(let y=0;y<this.n;y++){for(let x=0;x<this.n;){const col=this.data[y*this.n+x];let end=x+1;while(end<this.n&&this.data[y*this.n+end]===col)end++;if(col)r.push([x-this.mid,y-this.mid,end-x,col]);x=end}}return r}
 }
+function scaledTile(tile,scale){if(scale===1)return tile.runs();const n=Math.max(2,Math.round(tile.n*scale/2)*2),out=new PixelTile(n);for(let y=0;y<n;y++)for(let x=0;x<n;x++){const col=tile.data[Math.min(tile.n-1,Math.floor(y*tile.n/n))*tile.n+Math.min(tile.n-1,Math.floor(x*tile.n/n))];if(col)out.data[y*n+x]=col}return out.runs()}
 function drawTile(c,runs,x,y,angle=0,scale=1){c.save();c.translate(Math.round(x),Math.round(y));c.rotate(angle);for(const [a,b,n,col] of runs)pxRect(c,a*scale,b*scale,n*scale,scale,col);c.restore()}
 const shipTiles=new Map(),foeTiles=new Map();
 export const SHIP_VISUALS=['Conejo estelar','Delfín de lluvia','Pingüino carguero','Gata lunar','Cohete de feria','Dragón meteoro','Carrusel feérico','Tanuki orbital'];
@@ -126,8 +127,8 @@ case'core':for(let i=0;i<6;i++){let a=i*Math.PI/3+f*.15;J(Math.cos(a)*12,Math.si
 }
 // Each design has a dedicated silhouette and the decoration is baked into the tile.
 // All remain within the original logical collision sizes; ornamental wings are visual only.
-return p.runs()}
-export function premiumEnemy(c,e,h){const id=e.kind,frame=Math.floor((e.t||0)*8)%4,key=id+':'+frame;if(!foeTiles.has(key))foeTiles.set(key,makeFoe(id,frame));const scale=Math.min(1,ENEMIES[id][7]/12);drawTile(c,foeTiles.get(key),e.x,e.y,h?-Math.PI/2:Math.PI,scale)}
+return scaledTile(p,Math.min(1,r/12))}
+export function premiumEnemy(c,e,h){const id=e.kind,frame=Math.floor((e.t||0)*8)%4,key=id+':'+frame;if(!foeTiles.has(key))foeTiles.set(key,makeFoe(id,frame));drawTile(c,foeTiles.get(key),e.x,e.y,h?-Math.PI/2:Math.PI)}
 // Background ornaments are authored per world; low contrast in the central play lane.
 // Draw using pixel rectangles and stepped silhouettes rather than gradients at sprite edges.
 const envR=(c,x,y,w,h,col)=>pxRect(c,x,y,w,h,col);
@@ -181,3 +182,80 @@ drawTile(c,p.runs(),x,y+ay,0,.8);
 // Beaded trim along upper arc, two-phase color and separate four-frame glints.
 for(let i=0;i<5;i++){const a=Math.PI+(i+1)*Math.PI/6,xx=x+Math.cos(a)*(r*.8),yy=y+Math.sin(a)*(r*.72);envR(c,xx,yy,2,2,hot);if((Math.floor(b.t*8)+i)%4===0)envR(c,xx,yy-1,1,1,PX_WHITE)}
 }
+
+// Large original boss raster designs. Each normal/rage state has four cached poses.
+// The shared helpers only provide pixel shading, faces and metal details.
+const bossTiles=new Map();
+function makeBoss(id,frame,rage){
+ const p=new PixelTile(112),r=BOSSES[id].r,world=BOSSES[id].world,raw=WORLDS[world].palette[3],base=rage?pxMix(raw,'#e4456b',.55):raw,
+ hi=pxMix(base,PX_WHITE,.55),sh=pxMix(base,PX_INK,.55),metal='#d3a66d',cream='#ffe4b2',f=[0,2,4,2][frame];
+ const J=(x,y,a,b,col=base)=>p.jewel(x,y,a,b,col),H=(pts,col=base)=>p.hull(pts,col),R=(x,y,w,h,col=base)=>p.rect(x,y,w,h,col),L=(x,y,xx,yy,col=hi,w=1)=>p.line(x,y,xx,yy,col,w),S=(x,y,rr,col=PX_GOLD)=>p.star(x,y,rr,col);
+ const plate=(x,y,w,h,col=base)=>{H([[x,y],[x+w,y],[x+w+2,y+h-5],[x+w-5,y+h],[x+5,y+h],[x-2,y+h-5]],col);R(x+3,y+3,w-6,2,pxMix(col,PX_WHITE,.5));R(x+3,y+h-5,w-6,2,pxMix(col,PX_INK,.4));for(const a of [x+4,x+w-5]){J(a,y+6,2,2,metal);J(a,y+h-7,2,2,metal)}};
+ const bigEye=(x,y,rr=8)=>{p.oval(x,y,rr+2,rr+4,PX_INK);p.oval(x,y-1,rr,rr+2,cream);p.oval(x-2,y+1,Math.max(3,rr*.55),rr*.7,rage?'#b82e5a':'#3677b7');p.oval(x-2,y+2,Math.max(2,rr*.3),rr*.42,PX_INK);R(x-4,y-4,3,3,'#ffffff');if(rage)L(x-rr,y-rr-3,x+rr,y-rr+2,PX_INK,3)};
+ const face=(x,y,spread=11)=>{bigEye(x-spread,y,7);bigEye(x+spread,y,7);p.oval(x,y+15,12,rage?8:6,PX_INK);R(x-8,y+12,17,3,cream);p.oval(x+2,y+18,5,3,'#f77ca7');for(const s of [-1,1]){p.oval(x+s*(spread+7),y+9,4,2,'#d96991');if(rage)L(x+s*(spread-4),y-13,x+s*(spread+5),y-18,PX_INK,2)}};
+ const jewel=(x,y,col=PX_GOLD)=>{J(x,y,5,5,metal);J(x,y,3,3,col)};
+ const band=(x,y,w,col=metal)=>{R(x,y,w,5,PX_INK);R(x+1,y+1,w-2,3,col);R(x+2,y+1,w-4,1,cream)};
+ const gear=(x,y,rr)=>{p.gear(x,y,rr,metal);for(let k=0;k<8;k++){let a=k*Math.PI/4+frame*.16;R(x+Math.cos(a)*rr-1,y+Math.sin(a)*rr-1,2,2,hi)}};
+ switch(id){
+ case 0: // Barón Barquillo — stacked wafer aviator, chocolate wings.
+  for(const s of [-1,1]){H([[s*19,-10],[s*37,-19],[s*42,-5],[s*26,13]],'#9e5e55');for(let j=0;j<4;j++)L(s*(24+j*3),-10,s*(28+j*3),5,cream,2)}
+  plate(-26,-23,52,47,'#dca56f');for(let y=-20;y<23;y+=10){R(-22,y,44,3,'#805052');R(-21,y+3,42,2,cream);for(let x=-20;x<23;x+=8)R(x,y+5,3,2,'#ab735b')}J(0,-6,20,19,'#ebbb7e');face(0,-10,10);H([[-23,-24],[-15,-39],[18,-35],[24,-22]],'#824d78');band(-26,-25,53);jewel(0,-29);break;
+ case 1: // Reina Burbuja — luminous pearl queen, scalloped shell.
+  for(let i=0;i<8;i++){let a=i*Math.PI/4+frame*.12;J(Math.cos(a)*34,Math.sin(a)*27,8,8,'#75c6db')}
+  J(0,0,31,29,'#80cbdc');J(-7,-8,23,20,'#a4dfdf');J(0,-1,20,18,'#c7e9db');face(0,-8);H([[-23,-24],[-18,-38],[-9,-29],[0,-42],[9,-29],[18,-38],[23,-24]],metal);for(let i=-1;i<=1;i++)jewel(i*13,-30,i===0?'#ab91ed':'#81e3df');break;
+ case 2: // Duque del Azúcar — frosting, confectionery crown, peppermint satellites.
+  for(let i=0;i<8;i++){let a=i*Math.PI/4+frame*.09,x=Math.cos(a)*36,y=Math.sin(a)*31;J(x,y,10,9,i%2?'#e98ea7':'#dfa56a');for(let j=-4;j<=4;j+=4)L(x+j,y-4,x+j+4,y+4,cream,2)}
+  J(0,3,33,29,'#c35d88');J(0,-5,30,24,'#ed9caa');for(let i=-3;i<=3;i++)J(i*9,-20+Math.abs(i)*2,7,5,cream);face(0,-7,12);H([[-24,-24],[-20,-43],[-10,-34],[0,-45],[10,-34],[20,-43],[24,-24]],metal);band(-25,-27,50);for(let i=-1;i<=1;i++)jewel(i*14,-33,'#77cbd2');break;
+ case 3: // Almirante Pulpo — articulated sucker tentacles and officer's bicorne.
+  for(let k=0;k<8;k++){let x=-28+k*8;for(let j=0;j<6;j++){let xx=x+Math.sin(k+j*.9+frame*.9)*(4+j*.7),y=8+j*6;J(xx,y,6,6,j%2?sh:base);J(xx-1,y+1,3,3,'#f0b5b1')}}
+  J(0,-10,28,26,base);J(-9,-17,13,9,hi);face(0,-15,11);H([[-32,-24],[-21,-42],[0,-36],[21,-42],[32,-24],[19,-22],[-19,-22]],'#4e4c78');band(-25,-26,50);S(0,-32,7);break;
+ case 4: // Capitana Vendaval — feathered gyrocopter and segmented brass vanes.
+  for(let k=0;k<4;k++){let a=k*Math.PI/2+frame*.27;for(let j=0;j<6;j++){let rr=23+j*4,x=Math.cos(a)*rr,y=Math.sin(a)*rr;J(x,y,8,5,j%2?metal:hi);L(x-3,y,x+3,y,cream)}}
+  J(0,0,24,25,base);J(0,-7,19,17,'#7db7d0');face(0,-8,10);H([[-17,-19],[0,-35],[17,-19]],metal);jewel(0,-24);band(-19,22,38);break;
+ case 5: // Conde Candelabro — gilded Gothic branches and wax flames.
+  for(let k=-1;k<=1;k++){let x=k*25,top=-30-Math.abs(k)*3;plate(x-7,top+7,14,44,'#e3b978');R(x-4,top+9,8,16,cream);R(x-4,top+23,3,8,cream);J(x,top,7,10+f/2,'#f18a5c');J(x,top-1,4,7,'#ffd77f');R(x-1,top-3,3,6,cream)}
+  J(0,16,25,19,'#8e5c72');face(0,4,9);band(-34,29,68);for(const s of [-1,1])J(s*24,23,10,6,metal);break;
+ case 6: // Rey Medianoche — vampire mantle, gold crown, bat collar.
+  H([[-8,-17],[-38,-27],[-44,19],[-21,12],[0,38],[21,12],[44,19],[38,-27],[8,-17]],'#644b8d');for(const s of [-1,1]){H([[s*13,-10],[s*35,-20],[s*27,12],[s*13,5]],'#b5659d');L(s*15,-11,s*31,-15,hi,2)}
+  J(0,-5,26,26,'#d3a6cd');J(0,-3,20,20,'#edd3d6');face(0,-12);R(-7,12,3,7,cream);R(5,12,3,7,cream);H([[-21,-27],[-18,-42],[-8,-34],[0,-44],[8,-34],[18,-42],[21,-27]],metal);jewel(0,-35,'#c774a5');break;
+ case 7: // Alcalde Semáforo — city automaton, checker shoulder panels.
+  for(const s of [-1,1]){plate(s*29-9,-8,18,24,'#799dbb');for(let k=0;k<4;k++)R(s*29-6+k*3,0,2,7,k%2?cream:PX_INK)}
+  plate(-20,-38,40,76,'#52668e');band(-20,-33,40);for(let i=0;i<3;i++){let y=-22+i*23,col=['#f36c84','#f0c967','#6ed5a5'][i];J(0,y,14,12,sh);J(0,y,10,9,col);if(frame%3===i)J(-2,y-2,5,5,cream);else R(-5,y-4,7,2,hi)}band(-18,32,36);break;
+ case 8: // Satélite Tambor — brass drum with radial strings and antenna cymbals.
+  for(const s of [-1,1]){L(s*18,-19,s*34,-35,metal,4);J(s*35,-36+f,10,5,metal);J(s*32,-36+f,5,3,cream)}
+  J(0,5,32,27,base);plate(-29,-14,58,37,'#bc7185');for(let k=-24;k<25;k+=8){L(k,-12,k+5,17,metal,3);L(k+5,17,k+9,-11,cream,1)}J(0,-15,30,13,metal);J(0,-16,26,10,cream);bigEye(-10,-17,6);bigEye(10,-17,6);band(-25,22,50);break;
+ case 9: // Maestra Órbita — ringed planet, crescent helm, satellite jewels.
+  for(let i=0;i<36;i++){let a=i*Math.PI/18;J(Math.cos(a)*42,Math.sin(a)*18,3,2,i%2?metal:hi)}
+  J(0,0,29,29,'#8f88c7');J(-7,-8,20,19,'#b3bde5');for(let i=0;i<4;i++){let a=i*Math.PI/2+frame*.3;J(Math.cos(a)*40,Math.sin(a)*33,7,7,'#8bd6d3');S(Math.cos(a)*40,Math.sin(a)*33,3)}
+  face(0,-9,10);J(0,-27,12,11,metal);p.oval(5,-30,9,8,sh);jewel(0,24,'#87d5cc');break;
+ case 10: // Coloso Regadera — copper watering machine with floral spray.
+  J(-29,-1,17,22,metal);p.oval(-29,-1,10,15,PX_INK);p.oval(-29,-1,7,11,sh);H([[18,-15],[42,-29],[48,-14],[24,3]],'#83baa0');J(43,-22,9,12,metal);for(let j=0;j<4;j++)J(45+f+j*2,-25+j*5,2,3,'#8cd4df');
+  J(0,6,29,30,'#75bca0');J(-7,-2,21,21,hi);plate(-16,-32,32,14,metal);face(0,-7);for(let i=0;i<5;i++){let a=i*Math.PI*2/5;J(Math.cos(a)*7,25+Math.sin(a)*5,4,4,'#efb4c0')}jewel(0,25);break;
+ case 11: // Arlequín Espejo — dual masks, opposing expressions, filigree.
+  for(const s of [-1,1]){J(s*20,0,21,34,metal);J(s*20,0,17,30,s<0?'#a4c4e7':'#e9adc8');L(s*20-9,-19,s*20-12,9,cream,3);bigEye(s*20,-8,8);p.oval(s*20,15,8,s<0?5:3,PX_INK);S(s*20,-28,5);J(s*20,25,3,3,hi)}
+  H([[-9,-12],[0,-22],[9,-12],[9,17],[0,25],[-9,17]],'#83609d');jewel(0,0,'#83d9e3');break;
+ case 12: // Maestro Trapecio — circus strongman, ruff, trapeze and swinging gloves.
+  plate(-35,-43,70,9,metal);for(const s of [-1,1]){L(s*22,-34,s*25,0,metal,3);J(s*31,-5+f*(s===1?1:-1),11,9,cream);J(s*29,-7+f,5,4,hi)}
+  H([[-22,2],[0,-8],[22,2],[27,27],[0,37],[-27,27]],'#9258a0');for(let k=-2;k<=2;k++)J(k*9,8,6,4,cream);J(0,-13,22,24,'#e7b0b5');face(0,-18,10);H([[-19,-31],[0,-45],[19,-31]],'#b8658f');S(0,-36,5);band(-22,25,44);break;
+ case 13: // General Cuerda — riveted wind-up toy, keyed mechanism and piston fists.
+  for(const s of [-1,1]){plate(s*32-9,-11,18,27,'#91a7c7');J(s*33,11+f,11,10,cream);for(let j=0;j<3;j++)R(s*33-6+j*5,8,2,7,sh)}
+  plate(-25,-28,50,59,'#7898bb');plate(-19,-41,38,18,'#a5668b');band(-25,-24,50);face(0,-10,10);for(let i=-1;i<=1;i++)jewel(i*13,25,'#98c9d4');gear(25,-29,9);break;
+ case 14: // Reina Fósil — dinosaur skull, fossil plates, teeth and lava crown.
+  H([[-30,20],[-38,-3],[-25,-18],[-13,-8],[1,-10],[17,-16],[29,7],[20,28]],'#b69b83');
+  for(let k=0;k<6;k++){J(-26+k*10,3+Math.sin(k)*8,7,7,cream);J(-26+k*10,3+Math.sin(k)*8,3,3,sh)}
+  H([[-12,-23],[5,-38],[30,-31],[42,-14],[35,0],[12,3],[-5,-6]],'#e4c4a0');bigEye(12,-23,8);R(13,-6,25,8,PX_INK);for(let k=0;k<6;k++)R(14+k*4,-5,3,4,cream);H([[-10,-22],[-8,-43],[1,-33],[7,-44],[15,-35],[18,-42],[24,-28]],metal);break;
+ case 15: // Reloj Sonámbulo — ornate clock dial and pendulum.
+  for(const s of [-1,1]){gear(s*29,-3,12);J(s*29,-3,4,4,'#78c4d2')}
+  J(0,-3,33,33,metal);J(0,-3,27,27,'#ead2a2');for(let i=0;i<12;i++){let a=i*Math.PI/6;R(Math.cos(a)*22-1,-3+Math.sin(a)*22-1,3,3,sh)}let a=frame*Math.PI/8;L(0,-3,Math.sin(a)*21,-3-Math.cos(a)*21,PX_INK,2);L(0,-3,12,8,PX_INK,3);jewel(0,-3);bigEye(-10,6,5);bigEye(10,6,5);L(0,24,Math.sin(a)*9,40,metal,3);J(Math.sin(a)*9,40,8,6,metal);break;
+ case 16: // Dama Luna — crescent, star coronet and layered celestial gown.
+  H([[-12,8],[-34,28],[-13,36],[0,30],[13,36],[34,28],[12,8]],'#8263b2');for(const s of [-1,1]){L(s*8,12,s*26,29,metal,2);S(s*19,22,4)}
+  J(0,-6,34,34,'#e4be84');p.oval(15,-14,27,27,PX_INK);p.oval(19,-17,23,23,'#30244f');J(-12,-5,17,22,'#f0d7b6');bigEye(-15,-10,7);p.oval(-10,7,7,5,PX_INK);R(-13,6,8,2,cream);for(let k=0;k<4;k++){let a=k*Math.PI/2+frame*.3;S(Math.cos(a)*39,Math.sin(a)*32,5,metal)}H([[-22,-32],[-17,-45],[-8,-36],[0,-44],[6,-30]],metal);break;
+ case 17: // El Carnaval del Caos — angular crystalline eye, rotating prismatic shards.
+  for(let k=0;k<10;k++){let a=k*Math.PI/5+frame*.18,x=Math.cos(a)*42,y=Math.sin(a)*38;H([[x,y-8],[x+10,y-2],[x+3,y+8],[x-9,y+3]],k%2?'#9c7bd4':'#63c3d2');L(x-4,y-2,x+4,y-5,cream,2)}
+  H([[0,-43],[15,-20],[38,-15],[25,7],[33,28],[8,26],[0,42],[-8,26],[-33,28],[-25,7],[-38,-15],[-15,-20]],rage?'#d1588e':'#8c68ca');H([[0,-32],[28,0],[0,32],[-28,0]],'#65bdcc');p.poly([[0,-29],[25,0],[0,0]],'#e4b7ed');p.poly([[0,0],[-25,0],[0,29]],'#b17ecc');J(0,0,24,13,metal);p.oval(0,0,19,9,cream);p.oval(0,0,8,10,rage?'#d64c83':'#7776d6');p.oval(0,0,4,9,PX_INK);R(-4,-5,3,3,cream);break;
+ }
+ // Small animated finishing pixels are integrated in the cached frame, not collision code.
+ for(let k=0;k<3;k++){let x=[-18,18,0][k],y=[-19,-12,21][k];if((frame+k)%4===0)S(x,y,3,cream)}
+ return scaledTile(p,Math.min(1,r/35));
+}
+export function premiumBoss(c,b){const rage=b.rage||b.hp<b.max*.48,frame=Math.floor((b.t||0)*6)%4,key=b.kind+':'+frame+':'+Number(rage);if(!bossTiles.has(key))bossTiles.set(key,makeBoss(b.kind,frame,rage));drawTile(c,bossTiles.get(key),b.x,b.y);if(b.flash>0){for(let i=0;i<8;i++){let a=i*Math.PI/4;pxRect(c,b.x+Math.cos(a)*(b.r+6)-1,b.y+Math.sin(a)*(b.r+6)-1,3,3,PX_GOLD)}}}
