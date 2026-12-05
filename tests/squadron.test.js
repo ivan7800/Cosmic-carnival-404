@@ -1,0 +1,11 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {Game,SHIPS,ENEMIES,PICKUPS,STEP} from '../src/engine.js';
+for(let n=0;n<8;n++)test('weapon '+n,()=>{let g=new Game(n);g.step(STEP,{fire:true});assert.ok(g.shots.length);assert.equal(g.shots[0].kind,SHIPS[n].pattern);assert.ok(g.shots.every(s=>Number.isFinite(s.vx)&&Number.isFinite(s.vy)));});
+test('eight distinct weapons',()=>assert.equal(new Set(SHIPS.map(s=>s.pattern)).size,8));
+for(const kind of Object.keys(ENEMIES))test('enemy '+kind,()=>{let g=new Game();g.spawn(kind,0,1);let e=g.enemies[0];e.x=300;e.y=100;e.cool=0;g.step(STEP);assert.ok(g.hostile.length===ENEMIES[kind][4]);assert.ok(Number.isFinite(e.x)&&Number.isFinite(e.y));});
+test('six pickups apply',()=>{let g=new Game();g.hp=1;g.bombs=1;for(const color of PICKUPS)g.pickup(g,{color});assert.equal(g.hp,2);assert.equal(g.bombs,2);assert.equal(g.energy,3);assert.equal(g.shield,12);assert.equal(g.boost,8);assert.equal(g.score,300)});
+test('shield absorbs one hit',()=>{let g=new Game();g.p.inv=0;g.shield=12;g.hurt();assert.equal(g.hp,3);assert.equal(g.shield,0)});
+test('three bosses gate progression and win',()=>{let g=new Game();for(let i=0;i<3;i++){g.startBoss();assert.equal(g.boss.kind,i);g.boss.hp=1;g.step(STEP,{bomb:true});}assert.equal(g.status,'won');assert.equal(g.score,5000)});
+test('co-op independent movement fire and bomb',()=>{let g=new Game(0,'normal',5);const x=g.second.p.x;g.step(STEP,{fire:true,p2:{right:true,fire:true,bomb:true}});assert.ok(g.second.p.x>x);assert.equal(g.bombs,3);assert.equal(g.second.bombs,2);assert.ok(g.shots.some(s=>s.owner===1)&&g.shots.some(s=>s.owner===2));});
+test('co-op survives loss of either pilot',()=>{let g=new Game(0,'normal',1);g.hp=1;g.p.inv=0;g.hurt();assert.equal(g.status,'playing');g.second.hp=1;g.second.p.inv=0;g.hurt(g.second);assert.equal(g.status,'lost')});
+test('specials differ',()=>{let a=new Game(1),b=new Game(2),c=new Game(0);for(const g of [a,b,c]){g.startBoss();g.step(STEP,{bomb:true})}assert.ok(a.shield>0);assert.ok(b.boss.hp<c.boss.hp);assert.ok(c.p.inv>1)});
+test('co-op boss scales health',()=>{let a=new Game(),b=new Game(0,'normal',1);a.startBoss();b.startBoss();assert.ok(b.boss.max>a.boss.max)});

@@ -5,9 +5,9 @@ const c=document.querySelector('canvas').getContext('2d',{willReadFrequently:tru
 try{
  const seen=new Set();
  for(let phase=0;phase<3;phase++){
-  const g=new Game(phase);for(let i=0;i<phase;i++)g.next();
-  g.p.inv=0;g.banner=0;g.spawn('scout',0,1);g.enemies[0].x=240;g.enemies[0].y=120;
-  if(g.boss){g.boss.x=390;g.boss.hp=50;}
+  const g=new Game(phase+3,'normal',7);for(let i=0;i<phase;i++)g.next();
+  g.startBoss();g.second.p.inv=0;g.p.inv=0;g.banner=0;g.spawn('scout',0,1);g.enemies[0].x=240;g.enemies[0].y=120;
+  if(g.boss){g.boss.x=phase===1?240:390;g.boss.y=phase===1?76:135;g.boss.hp=50;}
   render(c,g,1);const a=c.getImageData(0,0,480,270).data;let hash=2166136261;const colors=new Set();
   for(let i=0;i<a.length;i+=4){if(a[i+3]!==255)throw new Error('Transparent canvas pixel');const rgb=(a[i]<<16)|(a[i+1]<<8)|a[i+2];colors.add(rgb);hash=Math.imul(hash^rgb,16777619)>>>0;}
   if(colors.size<40)throw new Error('Insufficient rendered colors: '+colors.size);

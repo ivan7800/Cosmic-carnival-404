@@ -1,7 +1,7 @@
 name: Quality and Pages
 on:
   push:
-    branches: [main, art-v020]
+    branches: [main, squadron-v030]
   workflow_dispatch:
 permissions:
   contents: read

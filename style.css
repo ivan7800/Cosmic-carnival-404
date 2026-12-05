@@ -2,3 +2,5 @@
 
 /* v0.2.0 arcade cabinet: no external fonts or images */
 body{background:radial-gradient(ellipse at 50% 20%,#47305d,#171329 58%,#0d0b1c)}#cabinet{border:3px solid #d5a674;box-shadow:0 0 0 4px #403254,0 16px 48px #080718;border-radius:4px}#overlay{background:linear-gradient(90deg,#18132ce0 0%,#18132caa 24%,#18132caa 76%,#18132ce0 100%)}h1{color:#ffe7a3;text-shadow:0 2px #f7a16e,0 5px #ad527d,3px 8px #2c2046}h1 em{color:#ffaec5}.primary{border:2px solid #fff0c0;box-shadow:0 3px #a95f79;border-radius:3px}.primary:hover{background:#ffdf91}#options{background:#211b37cc;padding:5px 8px;border:1px solid #775d89;border-radius:4px}#message,#record{text-shadow:1px 1px #211b37}.eyebrow{font-weight:700}@media(max-width:400px){#cabinet{min-height:0;aspect-ratio:16/9}#overlay{overflow:auto;justify-content:flex-start;padding:8px}h1{font-size:28px}#options{padding:2px;gap:3px}#message,#record{font-size:10px}}
+
+#shipinfo{margin:0;color:#a5e8d1;font-size:12px}#options label{display:flex;align-items:center;gap:4px}#options input{accent-color:#ffc76b}#options select:disabled{opacity:.5}@media(max-width:640px){#shipinfo{font-size:10px}}
