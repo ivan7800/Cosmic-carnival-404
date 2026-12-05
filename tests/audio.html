@@ -1,0 +1,7 @@
+<!doctype html><html><body data-result="pending"><pre id="log"></pre><script type="module">
+import {CosmicAudio,TRACKS,scoreStep,frequency} from '../src/audio.js';
+try{const ctx=new OfflineAudioContext(1,44100*3,44100),a=new CosmicAudio(()=>ctx);if(!await a.unlock())throw Error('audio graph');a.setVolumes(.25,.45);a.select(0);
+for(let i=0;i<12;i++){const p=scoreStep(TRACKS[0],i,.8);for(const n of p.notes){const f=frequency(n.n);a.tone(f,f,n.len,n.type,n.gain,i*p.duration,a.channel)}if(p.kick)a.tone(105,42,.13,'sine',.14,i*p.duration,a.channel);if(p.snare)a.noiseHit(.08,.055,i*p.duration,a.channel,1100)}
+const b=await ctx.startRendering(),data=b.getChannelData(0);let peak=0,sum=0;for(const x of data){if(!Number.isFinite(x))throw Error('nonfinite sample');peak=Math.max(peak,Math.abs(x));sum+=x*x}if(peak<.001||peak>.99)throw Error('peak '+peak);document.querySelector('#log').textContent='OfflineAudioContext rendered '+data.length+' finite samples; peak '+peak.toFixed(5)+' RMS '+Math.sqrt(sum/data.length).toFixed(5);document.body.dataset.result='pass';
+}catch(e){document.querySelector('#log').textContent=String(e);document.body.dataset.result='fail'}
+</script></body></html>

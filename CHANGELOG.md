@@ -26,3 +26,8 @@
 - Enlace cooperativo, disparo combinado con recarga, rescate de compañero y puntuaciones individuales.
 - Entrenamiento, Boss Rush y supervivencia, récord separado y salida a menú.
 - Vista previa animada de las naves y pruebas de modos, cooperativo y menú real.
+
+## 0.7.0 — Cosmic Sound Orchestra
+- 24 partituras originales, transición cruzada, capas adaptativas, ocho efectos de disparo y percusión sintetizada.
+- Mezclador persistente de música y efectos, pausa y mute.
+- Pruebas de partituras, eventos y síntesis Web Audio real.

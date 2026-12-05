@@ -10,3 +10,5 @@ body{background:radial-gradient(ellipse at 50% 20%,#47305d,#171329 58%,#0d0b1c)}
 @media(max-width:640px){.actions{flex-wrap:wrap;justify-content:flex-end;max-width:52%}.actions button{height:36px;font-size:10px}}
 
 #previews{display:flex;gap:8px}#previews canvas{width:80px;height:54px;border:1px solid #80638d}#previews canvas[hidden]{display:none}#modehelp{font-size:10px;color:#a5e8d1;margin:0}#overlay{justify-content:flex-start;padding:clamp(7px,1vw,12px);gap:4px}#overlay h1{font-size:clamp(24px,4.4vw,48px)}@media(max-width:640px){#previews canvas{width:48px;height:32px}#overlay h1{font-size:23px}}
+
+#audioMixer{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:12px;color:#d9c6e7;padding:0 0 10px}#audioMixer label{display:flex;align-items:center;gap:5px}#audioMixer input{width:90px;accent-color:#ffc76b}#audioMixer output{min-width:32px;font-variant-numeric:tabular-nums}#nowplaying{margin-left:auto;color:#a5e8d1}#audioMixer input:focus-visible{outline:2px solid #ffdc7f}@media(max-width:640px){#audioMixer{gap:4px;font-size:10px}#audioMixer input{width:65px}#nowplaying{margin-left:0}}

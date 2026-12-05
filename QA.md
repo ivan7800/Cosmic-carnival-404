@@ -1,3 +1,3 @@
-# QA v0.6.0
+# QA v0.7.0
 
-Validación mediante pruebas automatizadas Node, Chrome Canvas, inicio/salida de cuatro modos y generación reproducible. Jefes en pruebas de progresión se reducen artificialmente a 1 HP. Pendiente campaña humana, equilibrio de enlace y rescate, mandos físicos y accesibilidad móvil. REA: CLI no disponible; consultada documentación de análisis JavaScript. GitHub Pages depende de configuración del repositorio.
+Validación: pruebas Node, render de los 36 sectores, menú de los cuatro modos, síntesis real OfflineAudioContext y generación de HTML autónomo. REA CLI no disponible, documentación CLI consultada. Pendiente escuchar la banda sonora completa y probar hardware real (móvil, mandos, altavoces), balance de campaña y despliegue Pages.

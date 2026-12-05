@@ -1,7 +1,7 @@
 name: Quality and Pages
 on:
   push:
-    branches: [main, twin-v060]
+    branches: [main, audio-v070]
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,7 +20,7 @@ jobs:
           node-version: '22'
       - run: npm test
       - run: python build-standalone.py && git diff --exit-code -- JUGAR.html
-      - run: node --check src/art.js && node --check src/main.js
+      - run: node --check src/art.js && node --check src/main.js && node --check src/audio.js
       - name: Real Canvas smoke test (Chrome)
         run: |
           python -m http.server 8080 > /tmp/cosmic-http.log 2>&1 &
@@ -39,6 +39,15 @@ jobs:
           google-chrome --headless --no-sandbox --disable-dev-shm-usage --virtual-time-budget=8000 --dump-dom http://127.0.0.1:8081/tests/menu.html > /tmp/cosmic-menu.html
           cat /tmp/cosmic-menu.html
           grep -q 'data-result="pass"' /tmp/cosmic-menu.html
+      - name: Real Web Audio synthesis test (Chrome)
+        run: |
+          python -m http.server 8082 > /tmp/cosmic-audio-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8082/tests/audio.html >/dev/null && break; sleep 1; done
+          google-chrome --headless --no-sandbox --disable-dev-shm-usage --virtual-time-budget=10000 --dump-dom http://127.0.0.1:8082/tests/audio.html > /tmp/cosmic-audio.html
+          cat /tmp/cosmic-audio.html
+          grep -q 'data-result="pass"' /tmp/cosmic-audio.html
       - uses: actions/configure-pages@v5
         if: github.ref == 'refs/heads/main'
       - if: github.ref == 'refs/heads/main'
