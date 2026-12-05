@@ -1,7 +1,7 @@
 name: Quality and Pages
 on:
   push:
-    branches: [main, polish-rc4]
+    branches: [main, release-v100]
   workflow_dispatch:
 permissions:
   contents: read
@@ -98,7 +98,7 @@ jobs:
         run: python build-release.py
       - uses: actions/upload-artifact@v4
         with:
-          name: COSMIC-CARNIVAL-404-1.0.0-rc.4
+          name: COSMIC-CARNIVAL-404-1.0.0
           path: dist/
       - uses: actions/configure-pages@v5
         if: github.ref == 'refs/heads/main'

@@ -4,3 +4,6 @@ Base RC3: d5bb9f600c9f9b0dc82ce548311bdee8cbcfb21a. No new worlds, enemies, weap
 
 ## Validation and limitations
 REA reference CLI documentation read; CLI not installed, not executed. Source inspection, Node regression tests and Chrome tests run in GitHub Actions. Pixel equality and reduced call counts do not measure actual GPU FPS or subjective graphical quality. Physical gamepads, long human campaign, audio perception and multi-device performance remain manual acceptance tasks. Manual update workflow requires a browser with service worker support. No claim of GOLD until acceptance.
+
+## Complete Edition 1.0.0
+RC4 passed 501/501 Node tests, 716 exact RGBA comparisons, 86/86 sprites, 36/36 events and 23/24 automated campaign victories. RC4 deployment succeeded. The release workflow repeats all validation; manual acceptance remains pending. See RELEASE.md.

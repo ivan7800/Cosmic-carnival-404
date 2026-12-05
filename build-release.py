@@ -4,9 +4,9 @@ import hashlib
 root=Path(__file__).resolve().parent
 dist=root/'dist'
 dist.mkdir(exist_ok=True)
-files=['JUGAR.html','index.html','style.css','manifest.webmanifest','sw.js','icon.svg','README.md','CHANGELOG.md','QA.md','SOUNDTRACK.md','RELEASE-CANDIDATE.md','ART-DIRECTION.md','CARNIVAL.md','FINAL-POLISH.md']+[p.relative_to(root).as_posix() for p in (root/'src').glob('*.js')]
+files=['JUGAR.html','index.html','style.css','manifest.webmanifest','sw.js','icon.svg','README.md','CHANGELOG.md','QA.md','SOUNDTRACK.md','RELEASE-CANDIDATE.md','ART-DIRECTION.md','CARNIVAL.md','FINAL-POLISH.md','RELEASE.md']+[p.relative_to(root).as_posix() for p in (root/'src').glob('*.js')]
 files=sorted(files)
-archive=dist/'COSMIC-CARNIVAL-404-1.0.0-rc.4.zip'
+archive=dist/'COSMIC-CARNIVAL-404-1.0.0.zip'
 with ZipFile(archive,'w',compression=ZIP_DEFLATED,compresslevel=9) as z:
     for name in files:
         info=ZipInfo(name,(2026,1,1,0,0,0))

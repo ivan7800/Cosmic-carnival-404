@@ -62,3 +62,7 @@
 - Defer newly spawned collectibles until the next simulation tick. Skip hidden-page frame work.
 - Explicit menu PWA activation, cache reload, focus and narrow-layout improvements.
 - Exact RGBA and draw-call comparison in Chrome.
+
+## 1.0.0 — Complete Edition
+- Freeze RC4 gameplay, art, controls and audio. Update release metadata, cache, package and documentation only.
+- Hardware/manual acceptance remains pending; no claim of GOLD certification.
