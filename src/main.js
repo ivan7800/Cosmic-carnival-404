@@ -1,7 +1,7 @@
 import {Game,STEP,SHIPS,WORLDS} from './engine.js';import {render} from './art.js';
 const $=id=>document.getElementById(id),canvas=$('game'),ctx=canvas.getContext('2d');let game=null,paused=false,muted=false,acc=0,last=0,clock=0,ac=null,beat=0,nextNote=0;const keys=new Set(),touch=new Set();let prev={};const keys2=new Set();const map2={KeyI:'up',KeyK:'down',KeyJ:'left',KeyL:'right',KeyN:'fire',KeyM:'bomb',KeyO:'power'};
 const mapping={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',KeyW:'up',KeyS:'down',KeyA:'left',KeyD:'right',Space:'fire',KeyZ:'fire',KeyX:'bomb',KeyC:'power'};
-function unlocked(){try{return Math.max(0,Math.min(WORLDS.length-1,Number(localStorage.getItem('cosmic404.unlocked'))||0))}catch{return 0}}
+function unlocked(){try{return Math.max(0,Math.min(WORLDS.length-1,Math.floor(Number(localStorage.getItem('cosmic404.unlocked'))||0)))}catch{return 0}}
 function worldMenu(){const n=unlocked(),select=$('world'),before=Number(select.value)||0;select.replaceChildren();for(let i=0;i<WORLDS.length;i++){const o=document.createElement('option');o.value=String(i);o.textContent=(i+1)+'. '+WORLDS[i].name+(i>n?' · bloqueado':'');o.disabled=i>n;select.append(o)}select.value=String(Math.min(before,n));$('worldstory').textContent=WORLDS[Number(select.value)].story}
 function unlockWorld(){try{localStorage.setItem('cosmic404.unlocked',String(Math.min(WORLDS.length-1,Math.max(unlocked(),game.worldCleared+1))))}catch{}worldMenu()}
 function storeGet(){try{return Math.max(0,Number(localStorage.getItem('cosmic404.record'))||0)}catch{return 0}}
