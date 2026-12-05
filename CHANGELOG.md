@@ -21,3 +21,8 @@
 - 18 perfiles visuales y secuencias de dos fases, avisos de encuentro y transformación, explosiones de derrota.
 - Ataque de superficie V/U/Y, objetivos terrestres en mundos 2–12, recompensas y mensajes cómicos.
 - Diez familias de siluetas adicionales de enemigos. Arte original por código; aceptación visual y equilibrio pendientes.
+
+## 0.6.0 — Twin Squadron
+- Enlace cooperativo, disparo combinado con recarga, rescate de compañero y puntuaciones individuales.
+- Entrenamiento, Boss Rush y supervivencia, récord separado y salida a menú.
+- Vista previa animada de las naves y pruebas de modos, cooperativo y menú real.

@@ -1,0 +1,14 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {Game,STEP,BOSSES,MODES} from '../src/engine.js';
+function ticks(g,t,input={}){for(let i=0;i<Math.ceil(t/STEP);i++){g.step(STEP,input);g.drain()}}
+test('four modes',()=>assert.deepEqual(MODES,['campaign','training','bossrush','survival']));
+test('formation requires both inputs and proximity',()=>{let g=new Game(0,'normal',1);g.second.p.y=170;ticks(g,.9,{link:true,p2:{link:true}});assert.ok(g.link>.6);ticks(g,.3,{link:true});assert.ok(g.link<.75);g.second.p.x=300;ticks(g,1,{link:true,p2:{link:true}});assert.equal(g.link,0)});
+test('combo fires once with shared owner and cooldown',()=>{let g=new Game(0,'normal',1);g.second.p.y=170;ticks(g,1.3,{link:true,p2:{link:true}});assert.ok(g.shots.some(s=>s.kind==='combo'&&s.owner===0));assert.ok(g.linkCool>4);assert.ok(g.comboFlash>0)});
+test('rescue by surviving partner, no free revival at distance',()=>{let g=new Game(0,'normal',1);g.second.hp=0;g.second.p.x=300;ticks(g,2.1,{link:true});assert.equal(g.second.hp,0);g.second.p.x=g.p.x;g.second.p.y=g.p.y+12;ticks(g,2.1,{link:true});assert.equal(g.second.hp,1);assert.equal(g.rescueCount,1);assert.ok(g.second.p.inv>2)});
+test('P2 can rescue P1',()=>{let g=new Game(0,'normal',1);g.hp=0;g.p.y=g.second.p.y-10;ticks(g,2.1,{p2:{link:true}});assert.equal(g.hp,1)});
+test('scores conserve total and split combo',()=>{let g=new Game(0,'normal',1);g.award(100,1);g.award(250,2);g.award(101,0);assert.equal(g.points,150);assert.equal(g.second.points,301);assert.equal(g.points+g.second.points,g.score)});
+test('ground kill and pickup credit correct player',()=>{let g=new Game(0,'normal',1);g.spawnGround('relay');g.ground[0].hp=1;g.step(STEP,{p2:{bomb:true}});assert.equal(g.second.points,250);g.pickup(g.second,{color:'gold'});assert.equal(g.second.points,300);assert.equal(g.points,0)});
+test('training cannot lose health',()=>{let g=new Game(0,'normal',null,0,'training');g.p.inv=0;g.hurt();assert.equal(g.hp,3);assert.equal(g.status,'playing')});
+test('training never unlocks campaign',()=>{let g=new Game(0,'normal',null,0,'training');g.next();g.next();g.next();assert.ok(!g.drain().includes('worldclear'))});
+test('boss rush all 18 bosses in order without waves',()=>{let g=new Game(2,'normal',null,0,'bossrush');for(let i=0;i<BOSSES.length;i++){assert.equal(g.boss.kind,i);g.boss.hp=1;g.bombs=3;g.step(STEP,{bomb:true});assert.equal(g.enemies.length,0)}assert.equal(g.status,'won');assert.equal(g.score,BOSSES.reduce((a,b)=>a+b.score,0));assert.ok(!g.drain().includes('worldclear'))});
+test('survival keeps same sector and scales waves',()=>{let g=new Game(0,'easy',null,0,'survival');g.p.inv=100;ticks(g,36,{fire:true});assert.equal(g.phase,0);assert.ok(g.round>=6);assert.ok(g.diff>.75);assert.equal(g.boss,null);assert.equal(g.status,'playing')});
+test('solo link input is harmless',()=>{let g=new Game();ticks(g,2,{link:true});assert.equal(g.link,0);assert.equal(g.shots.length,0)});

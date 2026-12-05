@@ -1,7 +1,7 @@
 name: Quality and Pages
 on:
   push:
-    branches: [main, bosses-v050]
+    branches: [main, twin-v060]
   workflow_dispatch:
 permissions:
   contents: read
@@ -30,6 +30,15 @@ jobs:
           google-chrome --headless --no-sandbox --disable-dev-shm-usage --virtual-time-budget=12000 --dump-dom http://127.0.0.1:8080/tests/render.html > /tmp/cosmic-smoke.html
           cat /tmp/cosmic-smoke.html
           grep -q 'data-result="pass"' /tmp/cosmic-smoke.html
+      - name: Smoke test actual menu
+        run: |
+          python -m http.server 8081 > /tmp/cosmic-menu-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8081/tests/menu.html >/dev/null && break; sleep 1; done
+          google-chrome --headless --no-sandbox --disable-dev-shm-usage --virtual-time-budget=8000 --dump-dom http://127.0.0.1:8081/tests/menu.html > /tmp/cosmic-menu.html
+          cat /tmp/cosmic-menu.html
+          grep -q 'data-result="pass"' /tmp/cosmic-menu.html
       - uses: actions/configure-pages@v5
         if: github.ref == 'refs/heads/main'
       - if: github.ref == 'refs/heads/main'
