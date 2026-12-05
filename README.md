@@ -1,4 +1,4 @@
-# COSMIC CARNIVAL-404 v0.9.0 — Quality & Polish
+# COSMIC CARNIVAL-404 v1.0.0-rc.1 — Complete Edition
 
 12 mundos, 36 sectores, 18 encuentros con jefes, 60 tipos de enemigos, 8 naves y 6 campanas. Campaña horizontal/vertical con cooperativo local, desbloqueo persistente de mundos y recuperación de recursos entre mundos. 18 siluetas de jefe y secuencias diferenciadas de dos fases, construidas con 23 patrones reutilizables. Objetivos terrestres (torreta, búnker, relé) con daño separado y recompensas. Los escenarios usan 12 familias de decoración original con variaciones por sector.
 
@@ -22,3 +22,6 @@ Historia con 12 diálogos breves, Arcade desde mundo 1 sin restauración automá
 
 ## Quality & Polish
 Entradas por fuente física y pulsaciones pendientes; colisión por segmento y orden de impacto; corrección de bajas en transición; mezcla segura ante error de audio; normalización de clasificaciones; caché PWA versionada. Tras actualizar, cierra las pestañas antiguas para activar la nueva versión. El modo entrenamiento se prueba de principio a fin mediante un bot que solo genera entradas, sin alterar vida de jefes. No certifica dificultad humana.
+
+## Complete Edition RC1
+Consulta RELEASE-CANDIDATE.md. Historia Relax recupera una vida y al menos una bomba entre sectores del mismo mundo. ZIP autónomo reproducible, pruebas de las 24 pistas en Chrome y matriz de 24 partidas de bots con daño habilitado.

@@ -1,7 +1,7 @@
 name: Quality and Pages
 on:
   push:
-    branches: [main, polish-v090]
+    branches: [main, release-rc1]
   workflow_dispatch:
 permissions:
   contents: read
@@ -53,6 +53,28 @@ jobs:
           trap 'kill "$server" 2>/dev/null || true' EXIT
           for i in {1..20}; do curl -fsS http://127.0.0.1:8083/tests/offline.html >/dev/null && break; sleep 1; done
           node tests/chrome-wait.mjs http://127.0.0.1:8083/tests/offline.html --offline
+      - name: Verify all audio tracks in Chrome
+        run: |
+          python -m http.server 8084 > /tmp/cosmic-all-audio.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8084/tests/audio-all.html >/dev/null && break; sleep 1; done
+          node tests/chrome-wait.mjs http://127.0.0.1:8084/tests/audio-all.html
+      - name: Verify standalone menu
+        run: |
+          python -m http.server 8085 > /tmp/cosmic-standalone.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8085/tests/standalone.html >/dev/null && break; sleep 1; done
+          node tests/chrome-wait.mjs http://127.0.0.1:8085/tests/standalone.html
+      - name: Input-only balance matrix
+        run: node tests/balance.mjs
+      - name: Package reproducible standalone distribution
+        run: python build-release.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: COSMIC-CARNIVAL-404-1.0.0-rc.1
+          path: dist/
       - uses: actions/configure-pages@v5
         if: github.ref == 'refs/heads/main'
       - if: github.ref == 'refs/heads/main'

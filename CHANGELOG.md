@@ -41,3 +41,7 @@
 - Corrección de bajas y puntos al cambiar sector, audio defensivo, clasificación normalizada y caché PWA atómica.
 - Optimización de sprites mediante grupos de píxeles, búsqueda de objetivos sin ordenar listas, pantalla completa con controles.
 - Prueba de campaña por entradas en entrenamiento y prueba offline en navegador.
+
+## 1.0.0-rc.1 — Complete Edition
+- Ajuste de Historia Relax, reintento de mundo, resumen de partida, foco al reanudar, mejora del menú móvil.
+- Validación de las 24 pistas, matriz de equilibrio sin invulnerabilidad, ZIP reproducible y suma SHA-256.

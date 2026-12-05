@@ -1,3 +1,3 @@
-# QA v0.9.0
+# QA 1.0.0-rc.1
 
-Base: b0e162983d604981a78b9120a21955d75e7a8e87. Aplicación estática JS/Canvas/WebAudio, sin dependencias npm de ejecución. Consultada documentación REA CLI para análisis JavaScript; CLI no instalada. Evidencia: pruebas Node, Chrome Canvas, menú, Web Audio y offline. El bot de campaña usa entrenamiento y entradas normales, no modifica vida de jefes. No equivale a partida competitiva. Las puntuaciones y logros locales no son verificables contra manipulación del cliente; no existe backend. Pendientes: evaluación humana de arte, música, balance, mandos físicos y rendimiento en hardware objetivo. No se asigna nota de calidad sin aceptación.
+Base 084dd1059ff947bec8b812bb612f832af3bc20f8. Aplicación estática JS/Canvas/WebAudio, sin dependencias npm de ejecución. Documentación REA CLI consultada; herramienta no instalada. Validación: Node, Canvas, menú, audio, PWA offline, HTML autónomo, 24 fragmentos de audio y matriz de bots competitivos. Consultar logs de CI y BALANCE.json; no presupone victorias. Pendientes: evaluación humana, dispositivos físicos y despliegue Pages.

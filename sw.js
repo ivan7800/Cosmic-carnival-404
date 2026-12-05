@@ -1,4 +1,4 @@
-const CACHE='cosmic404-v090';
+const CACHE='cosmic404-v100rc1';
 const FILES=['./','./index.html','./style.css','./src/main.js','./src/engine.js','./src/art.js','./src/audio.js','./src/deluxe.js','./src/controls.js','./manifest.webmanifest','./icon.svg','./JUGAR.html'];
 const allowed=new Set(FILES.map(path=>new URL(path,self.registration.scope).href));
 // Install an entire version before activation; existing tabs continue on their old version.

@@ -1,0 +1,13 @@
+import {Game,STEP,W,H,SHIPS} from '../src/engine.js';
+// Deterministic input-only pilot. Reads simulation positions, never writes game state.
+const directions=[[-1,-1],[-1,0],[-1,1],[0,-1],[0,0],[0,1],[1,-1],[1,0],[1,1]];
+const bound=(x,a,b)=>Math.max(a,Math.min(b,x));
+function plan(g){const p=g.p,h=g.axis==='h',speed=g.spec.speed;let target=g.boss||g.enemies.filter(e=>h?e.x>p.x+20:e.y<p.y-20).sort((a,b)=>Math.hypot(a.x-p.x,a.y-p.y)-Math.hypot(b.x-p.x,b.y-p.y))[0];
+let tx=h?78:(target?.x??240),ty=h?(target?.y??135):H-42;
+const useful=g.items.filter(i=>i.x>=12&&i.x<=W-12&&i.y>=23&&i.y<=H-12&&(i.color==='green'&&g.hp<g.spec.hp||i.color==='pink'&&g.bombs<4||i.color==='blue'||i.color==='gold'&&g.level<3||i.color==='violet'&&g.level<3)).sort((a,b)=>Math.hypot(a.x-p.x,a.y-p.y)-Math.hypot(b.x-p.x,b.y-p.y))[0];
+if(useful&&Math.hypot(useful.x-p.x,useful.y-p.y)<105){tx=useful.x;ty=useful.y}
+let best=null;const threats=g.hostile.filter(b=>Math.hypot(b.x-p.x,b.y-p.y)<180),bodies=[...g.enemies.filter(e=>e.hp>0&&Math.hypot(e.x-p.x,e.y-p.y)<170),...(g.boss?[g.boss]:[])];
+for(const [dx,dy] of directions){let cost=0,collision=0;const norm=Math.hypot(dx,dy)||1;for(const t of [.12,.24,.4,.6]){const x=bound(p.x+dx/norm*speed*t,12,W-12),y=bound(p.y+dy/norm*speed*t,23,H-12);cost+=Math.abs(x-tx)*.055+Math.abs(y-ty)*.055;if(x<23||x>W-23||y<30||y>H-25)cost+=2;if(p.inv<t&&g.shield<=0){for(const b of threats){const d=Math.hypot(x-b.x-b.vx*t,y-b.y-b.vy*t);if(d<16){cost+=(16-d)*17;collision++}else if(d<30)cost+=(30-d)*.5}for(const e of bodies){const d=Math.hypot(x-e.x,y-e.y);if(d<e.r+15){cost+=(e.r+15-d)*13;collision++}}}}if(!best||cost<best.cost)best={dx,dy,cost,collision}}
+return {left:best.dx<0,right:best.dx>0,up:best.dy<0,down:best.dy>0,fire:true,surface:true,power:g.energy>=3&&g.level<3,bomb:g.bombs>0&&(best.collision>0&&p.inv<.1&&g.shield<=0||g.boss&&g.boss.hp<=15)};
+}
+export function runPilot(ship,difficulty,mode='campaign',maxSeconds=3300){const g=new Game(ship,difficulty,null,0,mode);let cmd={},lastPhase=-1,peak=0;const visited=new Set();for(let i=0;i<maxSeconds*60&&g.status==='playing';i++){visited.add(g.phase);if(i%6===0||lastPhase!==g.phase){cmd=plan(g);lastPhase=g.phase}g.step(STEP,cmd);cmd={...cmd,bomb:false,power:false};g.drain();peak=Math.max(peak,g.enemies.length+g.hostile.length+g.shots.length+g.surfaceShots.length+g.items.length+g.fx.length);if(!Number.isFinite(g.score)||!Number.isFinite(g.p.x)||peak>2500)throw Error('simulation invariant');}return {ship:SHIPS[ship].name,difficulty,mode,result:g.status,sectors:visited.size,bosses:g.stats.bosses,seconds:Math.round(g.time),damage:g.stats.damage,score:g.score,peak}}
