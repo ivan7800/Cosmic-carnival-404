@@ -1,7 +1,7 @@
 name: Quality and Pages
 on:
   push:
-    branches: [main, worlds-v040]
+    branches: [main, bosses-v050]
   workflow_dispatch:
 permissions:
   contents: read

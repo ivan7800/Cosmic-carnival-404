@@ -16,3 +16,8 @@
 - Campaña de 12 mundos, 36 sectores, 18 jefes, 60 enemigos, desbloqueo de mundos y recuperación entre mundos.
 - 12 familias de decoración temática y cinco familias de ataques de jefe. Pruebas de progresión acelerada y renderizado de todos los sectores.
 - Duración y equilibrio humano pendientes.
+
+## 0.5.0 — Legendary Bosses
+- 18 perfiles visuales y secuencias de dos fases, avisos de encuentro y transformación, explosiones de derrota.
+- Ataque de superficie V/U/Y, objetivos terrestres en mundos 2–12, recompensas y mensajes cómicos.
+- Diez familias de siluetas adicionales de enemigos. Arte original por código; aceptación visual y equilibrio pendientes.

@@ -1,3 +1,3 @@
-# QA v0.4.0
+# QA v0.5.0
 
-Pruebas: estructura de campaña, cobertura de enemigos, progresión acelerada de los 36 sectores, comportamiento de jefes, oleadas, render de cada sector y Chrome real. El test de progresión reduce vida de los jefes para verificar estados, no certifica balance ni duración. Pendientes: campaña jugada de principio a fin, mandos físicos, revisión artística, PWA y Pages. REA no ejecutado.
+Validación mediante pruebas unitarias, progreso acelerado, render de 36 sectores en Chrome, secuencias y transformación de 18 jefes, separación del daño terrestre y aéreo y generación reproducible de JUGAR.html. Las secuencias reutilizan primitivas de disparo. No se ha certificado una partida humana completa, FPS en hardware físico, mandos ni calidad artística premium. REA CLI no disponible; se consultó su documentación de análisis JavaScript.

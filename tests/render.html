@@ -6,7 +6,7 @@ try{
  const seen=new Set();
  for(let phase=0;phase<PHASES.length;phase++){
   const g=new Game(phase%8,'normal',7,Math.floor(phase/3));while(g.phase<phase)g.next();
-  g.startBoss();g.second.p.inv=0;g.p.inv=0;g.banner=0;g.spawn('scout',0,1);g.enemies[0].x=240;g.enemies[0].y=120;
+  g.startBoss();g.spawnGround('bunker');g.ground[0].x=110;g.ground[0].y=225;g.fireSurface(g,true);g.second.p.inv=0;g.p.inv=0;g.banner=0;g.spawn('scout',0,1);g.enemies[0].x=240;g.enemies[0].y=120;
   if(g.boss){g.boss.x=g.axis==='v'?240:390;g.boss.y=g.axis==='v'?76:135;g.boss.hp=50;}
   render(c,g,1);const a=c.getImageData(0,0,480,270).data;let hash=2166136261;const colors=new Set();
   for(let i=0;i<a.length;i+=4){if(a[i+3]!==255)throw new Error('Transparent canvas pixel');const rgb=(a[i]<<16)|(a[i+1]<<8)|a[i+2];colors.add(rgb);hash=Math.imul(hash^rgb,16777619)>>>0;}

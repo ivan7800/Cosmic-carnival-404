@@ -6,3 +6,5 @@ body{background:radial-gradient(ellipse at 50% 20%,#47305d,#171329 58%,#0d0b1c)}
 #shipinfo{margin:0;color:#a5e8d1;font-size:12px}#options label{display:flex;align-items:center;gap:4px}#options input{accent-color:#ffc76b}#options select:disabled{opacity:.5}@media(max-width:640px){#shipinfo{font-size:10px}}
 
 .worldselect{font-size:12px;display:flex;align-items:center;gap:6px}#world{max-width:230px}#worldstory{margin:0;color:#ffe4ae;font-size:11px}@media(max-width:640px){#worldstory{font-size:9px}.worldselect{font-size:10px}}
+
+@media(max-width:640px){.actions{flex-wrap:wrap;justify-content:flex-end;max-width:52%}.actions button{height:36px;font-size:10px}}
