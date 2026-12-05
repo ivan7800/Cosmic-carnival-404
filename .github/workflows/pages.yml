@@ -45,9 +45,7 @@ jobs:
           server=$!
           trap 'kill "$server" 2>/dev/null || true' EXIT
           for i in {1..20}; do curl -fsS http://127.0.0.1:8082/tests/audio.html >/dev/null && break; sleep 1; done
-          google-chrome --headless --no-sandbox --disable-dev-shm-usage --virtual-time-budget=10000 --dump-dom http://127.0.0.1:8082/tests/audio.html > /tmp/cosmic-audio.html
-          cat /tmp/cosmic-audio.html
-          grep -q 'data-result="pass"' /tmp/cosmic-audio.html
+          node tests/chrome-wait.mjs http://127.0.0.1:8082/tests/audio.html
       - uses: actions/configure-pages@v5
         if: github.ref == 'refs/heads/main'
       - if: github.ref == 'refs/heads/main'
