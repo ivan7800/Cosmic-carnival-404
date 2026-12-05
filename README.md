@@ -1,4 +1,4 @@
-# COSMIC CARNIVAL-404 v1.0.0-rc.2 — Complete Edition
+# COSMIC CARNIVAL-404 v1.0.0-rc.3 — Complete Edition
 
 12 mundos, 36 sectores, 18 encuentros con jefes, 60 tipos de enemigos, 8 naves y 6 campanas. Campaña horizontal/vertical con cooperativo local, desbloqueo persistente de mundos y recuperación de recursos entre mundos. 18 siluetas de jefe y secuencias diferenciadas de dos fases, construidas con 23 patrones reutilizables. Objetivos terrestres (torreta, búnker, relé) con daño separado y recompensas. Los escenarios usan 12 familias de decoración original con variaciones por sector.
 
@@ -29,3 +29,6 @@ Consulta RELEASE-CANDIDATE.md. Historia Relax recupera una vida y al menos una b
 ## RC2 — Pixel Art Premium
 Visual update only: engine, campaign, hitboxes, controls and music remain byte-for-byte unchanged. Original pixel-grid artwork built in code; no promotional concept sheets used as game textures. Eight ship designs: rabbit, dolphin, cargo penguin, lunar cat, circus rocket, dragon, fairy carousel and tanuki saucer; original pilot names and combat statistics preserved. 60 individually specified enemy forms with four indexed animation frames (not every frame changes every form). All 18 bosses have rebuilt raster silhouettes, with distinct normal/rage visuals and cached animation poses. Attack phases preserved. 12 authored environmental landmarks placed across all 36 sectors, layered scrolling and sector variation, plus detailed bells, shots, explosion particles and HUD. Render-only shapes do not change collision geometry. New sprites use a bounded lazy cache of pixel runs (32 ship tiles, up to 240 enemy tiles and 144 boss tiles). No external assets or runtime dependencies. The automatic render hashes verify coverage/distinct output, not aesthetic quality. Physical GPU performance and visual acceptance remain manual.
 
+
+## RC3 — The Ultimate Carnival
+See CARNIVAL.md for 36 optional carnival events, bell chains, rainbow bells, boss warnings and cosmetic breaks, endings and optional vibration. Scores differ from RC2.

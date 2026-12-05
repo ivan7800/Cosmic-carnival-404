@@ -1,4 +1,4 @@
-# Complete Edition — 1.0.0-rc.2
+# Complete Edition — 1.0.0-rc.3
 
 Candidata de lanzamiento, no GOLD. Distribución autónoma: descomprimir ZIP y abrir JUGAR.html en un navegador de escritorio. No requiere instalación, dependencias externas ni servidor. Alternativamente, servir la raíz con `python -m http.server 8080`. En móvil se recomienda servir por HTTPS. La PWA necesita un primer acceso online. En Safari/iOS, audio requiere interacción y pantalla completa depende del navegador.
 
@@ -16,3 +16,6 @@ Prueba manual de campaña normal y relax; experiencia visual y musical; mandos f
 
 ## RC2 visual update
 See ART-DIRECTION.md. No gameplay rules changed.
+
+## RC3
+See CARNIVAL.md for new optional events, scoring, boss spectacle, endings and haptics.

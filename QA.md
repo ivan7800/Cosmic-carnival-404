@@ -1,3 +1,3 @@
-# QA RC2
+# QA RC3
 
-Base: 3b8e501a32bf69f1985549e4fd8d579438273ec0. Static JS/Canvas; REA CLI documentation consulted, CLI unavailable. Added complete sprite coverage, four-frame render tests, boss normal/rage comparison, 86 distinct Canvas hashes and screenshot, 36 scenery tests, retained campaign/audio/offline and balance tests. No changes to engine, controls or music. Manual artistic acceptance, real-device FPS and physical gamepad testing remain pending.
+Base: 0674f77540a1a1f61ff9458bb177afb8e8e57852. Static JavaScript Canvas/WebAudio. REA CLI documentation consulted, CLI unavailable. Added festival lifecycle, chains, boss break, ending and haptic tests. Existing regression, 36 sectors, 86 sprites, audio, offline, standalone and balance matrix retained. Updated original six-bell scoring assertion to test base points plus new chain reward. Cosmetic boss parts, no independent maps or video cinematics; physical haptics, performance and human acceptance pending.

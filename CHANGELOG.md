@@ -50,3 +50,8 @@
 - Eight distinct raster ship designs, 60 individual enemy forms, 18 rebuilt boss sprites with normal/rage animation, 12 environmental landmarks across 36 sectors.
 - New bells, projectiles, particles, gold-trim HUD and menu. Cached pixel runs; no gameplay or audio changes.
 - Full roster render verification and screenshot artifact.
+
+## 1.0.0-rc.3 — The Ultimate Carnival
+- 36 optional carnival events, seven-second bell chains and rainbow bonus, co-op chain rewards.
+- Boss dialogue, warning, two cosmetic break phases and defeat effects; ending panels and optional haptics.
+- Actual Canvas encounter render checks and contact sheet.
