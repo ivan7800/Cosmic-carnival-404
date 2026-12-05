@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Canvas smoke test</title></head><body data-result="pending"><canvas id="canvas" width="480" height="270"></canvas><pre id="log"></pre><script type="module">
+import {Game} from '../src/engine.js';
+import {render} from '../src/art.js';
+const c=document.querySelector('canvas').getContext('2d',{willReadFrequently:true}),log=document.querySelector('#log');
+try{
+ const seen=new Set();
+ for(let phase=0;phase<3;phase++){
+  const g=new Game(phase);for(let i=0;i<phase;i++)g.next();
+  g.p.inv=0;g.banner=0;g.spawn('scout',0,1);g.enemies[0].x=240;g.enemies[0].y=120;
+  if(g.boss){g.boss.x=390;g.boss.hp=50;}
+  render(c,g,1);const a=c.getImageData(0,0,480,270).data;let hash=2166136261;const colors=new Set();
+  for(let i=0;i<a.length;i+=4){if(a[i+3]!==255)throw new Error('Transparent canvas pixel');const rgb=(a[i]<<16)|(a[i+1]<<8)|a[i+2];colors.add(rgb);hash=Math.imul(hash^rgb,16777619)>>>0;}
+  if(colors.size<40)throw new Error('Insufficient rendered colors: '+colors.size);
+  seen.add(hash);log.textContent+='Sector '+phase+': '+colors.size+' colors, hash '+hash+'\n';
+ }
+ if(seen.size!==3)throw new Error('Duplicate sector render');
+ document.body.dataset.result='pass';
+}catch(e){document.body.dataset.result='fail';log.textContent+=String(e)}
+</script></body></html>
