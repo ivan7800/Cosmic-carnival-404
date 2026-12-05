@@ -1,3 +1,3 @@
-# QA v0.8.0
+# QA v0.9.0
 
-Validación mediante pruebas de motor, modos, galería, logros, clasificación, desvíos y menú en Chrome, más audio y render existentes. Los desvíos son variantes de oleadas, no mapas separados. Pendiente aceptación manual de campaña, arte, sonido, hardware y accesibilidad móvil. REA no ejecutado.
+Base: b0e162983d604981a78b9120a21955d75e7a8e87. Aplicación estática JS/Canvas/WebAudio, sin dependencias npm de ejecución. Consultada documentación REA CLI para análisis JavaScript; CLI no instalada. Evidencia: pruebas Node, Chrome Canvas, menú, Web Audio y offline. El bot de campaña usa entrenamiento y entradas normales, no modifica vida de jefes. No equivale a partida competitiva. Las puntuaciones y logros locales no son verificables contra manipulación del cliente; no existe backend. Pendientes: evaluación humana de arte, música, balance, mandos físicos y rendimiento en hardware objetivo. No se asigna nota de calidad sin aceptación.

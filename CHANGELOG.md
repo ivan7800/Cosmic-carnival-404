@@ -35,3 +35,9 @@
 ## 0.8.0 — Arcade Deluxe
 - Historia y Arcade clásico, 12 diálogos de mundo, galería de 86 entradas, 14 logros, clasificación local por dificultad y equipo.
 - Desvíos de bonificación con oleadas adicionales, CRT opcional y pantalla completa con conservación de aspecto.
+
+## 0.9.0 — Quality & Polish
+- Pulsaciones rápidas, teclas equivalentes, multitouch, asignación de mandos y colisiones por segmento.
+- Corrección de bajas y puntos al cambiar sector, audio defensivo, clasificación normalizada y caché PWA atómica.
+- Optimización de sprites mediante grupos de píxeles, búsqueda de objetivos sin ordenar listas, pantalla completa con controles.
+- Prueba de campaña por entradas en entrenamiento y prueba offline en navegador.

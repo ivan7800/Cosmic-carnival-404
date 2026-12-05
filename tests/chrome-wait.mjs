@@ -14,8 +14,10 @@ try{
  ws=new WebSocket(target.webSocketDebuggerUrl);
  await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('WebSocket timeout')),5000);ws.addEventListener('open',()=>{clearTimeout(timer);resolve()},{once:true});ws.addEventListener('error',()=>{clearTimeout(timer);reject(Error('WebSocket connection failed'))},{once:true})});
  let id=0;const pending=new Map();ws.addEventListener('message',e=>{const m=JSON.parse(e.data);if(pending.has(m.id)){const r=pending.get(m.id);pending.delete(m.id);r(m)}});
- const evaluate=async(expression)=>{const n=++id;const result=await new Promise((resolve,reject)=>{let timer=setTimeout(()=>{pending.delete(n);reject(Error('CDP timeout'))},5000);pending.set(n,m=>{clearTimeout(timer);resolve(m)});ws.send(JSON.stringify({id:n,method:'Runtime.evaluate',params:{expression,returnByValue:true}}))});if(result.error||result.result?.exceptionDetails)throw Error(JSON.stringify(result));return result.result.result.value};
+ const command=async(method,params)=>{const n=++id;const result=await new Promise((resolve,reject)=>{let timer=setTimeout(()=>{pending.delete(n);reject(Error('CDP timeout'))},5000);pending.set(n,m=>{clearTimeout(timer);resolve(m)});ws.send(JSON.stringify({id:n,method,params}))});if(result.error||result.result?.exceptionDetails)throw Error(JSON.stringify(result));return result.result};
+ const evaluate=async(expression)=>(await command('Runtime.evaluate',{expression,returnByValue:true})).result.value;
+ let offline=false;
  let state;
- for(let i=0;i<200;i++){state=await evaluate("({status:document.body?.dataset.result,log:document.querySelector('#log')?.textContent})");if(state.status==='pass'||state.status==='fail')break;await delay(100)}
- console.log(JSON.stringify(state));if(state?.status!=='pass')throw Error('Audio synthesis test did not pass');
+ for(let i=0;i<200;i++){state=await evaluate("({status:document.body?.dataset.result,log:document.querySelector('#log')?.textContent})");if(state.status==='ready'&&process.argv.includes('--offline')&&!offline){offline=true;await command('Network.enable',{});await command('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});await evaluate('window.checkOffline(); true')}if(state.status==='pass'||state.status==='fail')break;await delay(100)}
+ console.log(JSON.stringify(state));if(state?.status!=='pass')throw Error('Browser test did not pass');
 }finally{ws?.close();chrome.kill();await delay(200);await rm(profile,{recursive:true,force:true,maxRetries:3}).catch(()=>{})}

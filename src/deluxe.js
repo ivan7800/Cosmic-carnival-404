@@ -19,7 +19,8 @@ export const ACHIEVEMENTS=[
 ];
 export function earned(g){return !g||g.mode==='training'?[]:ACHIEVEMENTS.filter(a=>a[3](g)).map(a=>a[0])}
 export function leaderboardKey(mode,difficulty,coop){return ['cosmic404','records',mode,difficulty,coop?'duo':'solo'].join('.')}
-export function updateBoard(board,entry){if(!entry||!Number.isFinite(entry.score)||entry.score<0)return Array.isArray(board)?board:[];return [...(Array.isArray(board)?board.filter(x=>x&&Number.isFinite(x.score)&&x.score>=0):[]),entry].sort((a,b)=>b.score-a.score||a.seconds-b.seconds).slice(0,5)}
+export function normalizeBoard(board){return (Array.isArray(board)?board:[]).filter(x=>x&&Number.isFinite(x.score)&&x.score>=0&&Number.isFinite(x.seconds)&&x.seconds>=0).map(x=>({...x})).sort((a,b)=>b.score-a.score||a.seconds-b.seconds).slice(0,5)}
+export function updateBoard(board,entry){return normalizeBoard([...(Array.isArray(board)?board:[]),entry])}
 export function galleryEntries(){
 return [...SHIPS.map((s,id)=>({type:'ship',id,name:s.name,details:s.weapon+' · '+s.special+' · Vida '+s.hp+' · Velocidad '+s.speed})),
 ...Object.entries(ENEMIES).map(([id,e],i)=>({type:'enemy',id,name:FIRST_NAMES[i]||id[0].toUpperCase()+id.slice(1),details:'Resistencia '+e[0]+' · Velocidad '+e[1]+' · Ráfaga '+e[4]+' · '+e[8]+' puntos · Patrón '+(e[10]||'sine')})),

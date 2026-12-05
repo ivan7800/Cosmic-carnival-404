@@ -1,4 +1,4 @@
-# COSMIC CARNIVAL-404 v0.8.0 — Arcade Deluxe
+# COSMIC CARNIVAL-404 v0.9.0 — Quality & Polish
 
 12 mundos, 36 sectores, 18 encuentros con jefes, 60 tipos de enemigos, 8 naves y 6 campanas. Campaña horizontal/vertical con cooperativo local, desbloqueo persistente de mundos y recuperación de recursos entre mundos. 18 siluetas de jefe y secuencias diferenciadas de dos fases, construidas con 23 patrones reutilizables. Objetivos terrestres (torreta, búnker, relé) con daño separado y recompensas. Los escenarios usan 12 familias de decoración original con variaciones por sector.
 
@@ -19,3 +19,6 @@ Campaña, entrenamiento sin pérdida de vidas, Boss Rush de 18 jefes y supervive
 
 ## Arcade Deluxe
 Historia con 12 diálogos breves, Arcade desde mundo 1 sin restauración automática, entrenamiento, Boss Rush y supervivencia. Galería de 86 entradas, 14 logros, cinco mejores puntuaciones locales por modo/dificultad/equipo, CRT opcional. En el primer sector de los mundos 2–12, pulsa tierra + mejora entre los segundos 5 y 9 para abrir un desvío de bonificación dentro del sector (no es un mapa independiente). Los logros y récords se guardan al terminar o salir al menú; entrenamiento excluido.
+
+## Quality & Polish
+Entradas por fuente física y pulsaciones pendientes; colisión por segmento y orden de impacto; corrección de bajas en transición; mezcla segura ante error de audio; normalización de clasificaciones; caché PWA versionada. Tras actualizar, cierra las pestañas antiguas para activar la nueva versión. El modo entrenamiento se prueba de principio a fin mediante un bot que solo genera entradas, sin alterar vida de jefes. No certifica dificultad humana.

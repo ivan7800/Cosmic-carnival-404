@@ -1,7 +1,7 @@
 name: Quality and Pages
 on:
   push:
-    branches: [main, deluxe-v080]
+    branches: [main, polish-v090]
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,7 +20,7 @@ jobs:
           node-version: '22'
       - run: npm test
       - run: python build-standalone.py && git diff --exit-code -- JUGAR.html
-      - run: node --check src/art.js && node --check src/main.js && node --check src/audio.js && node --check src/deluxe.js
+      - run: node --check src/art.js && node --check src/main.js && node --check src/audio.js && node --check src/deluxe.js && node --check src/controls.js && node --check src/engine.js && node --check sw.js
       - name: Real Canvas smoke test (Chrome)
         run: |
           python -m http.server 8080 > /tmp/cosmic-http.log 2>&1 &
@@ -46,10 +46,17 @@ jobs:
           trap 'kill "$server" 2>/dev/null || true' EXIT
           for i in {1..20}; do curl -fsS http://127.0.0.1:8082/tests/audio.html >/dev/null && break; sleep 1; done
           node tests/chrome-wait.mjs http://127.0.0.1:8082/tests/audio.html
+      - name: PWA offline test (Chrome)
+        run: |
+          python -m http.server 8083 > /tmp/cosmic-pwa-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8083/tests/offline.html >/dev/null && break; sleep 1; done
+          node tests/chrome-wait.mjs http://127.0.0.1:8083/tests/offline.html --offline
       - uses: actions/configure-pages@v5
         if: github.ref == 'refs/heads/main'
       - if: github.ref == 'refs/heads/main'
-        run: mkdir public && cp index.html style.css manifest.webmanifest icon.svg sw.js public/ && cp -r src public/
+        run: mkdir public && cp index.html JUGAR.html style.css manifest.webmanifest icon.svg sw.js public/ && cp -r src public/
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main'
         with:
