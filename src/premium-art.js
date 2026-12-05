@@ -19,7 +19,14 @@ class PixelTile{
  runs(){const r=[];for(let y=0;y<this.n;y++){for(let x=0;x<this.n;){const col=this.data[y*this.n+x];let end=x+1;while(end<this.n&&this.data[y*this.n+end]===col)end++;if(col)r.push([x-this.mid,y-this.mid,end-x,col]);x=end}}return r}
 }
 function scaledTile(tile,scale){if(scale===1)return tile.runs();const n=Math.max(2,Math.round(tile.n*scale/2)*2),out=new PixelTile(n);for(let y=0;y<n;y++)for(let x=0;x<n;x++){const col=tile.data[Math.min(tile.n-1,Math.floor(y*tile.n/n))*tile.n+Math.min(tile.n-1,Math.floor(x*tile.n/n))];if(col)out.data[y*n+x]=col}return out.runs()}
-function drawTile(c,runs,x,y,angle=0,scale=1){c.save();c.translate(Math.round(x),Math.round(y));c.rotate(angle);for(const [a,b,n,col] of runs)pxRect(c,a*scale,b*scale,n*scale,scale,col);c.restore()}
+// Cache raster surfaces per immutable run array; retain the rectangle renderer as a fallback.
+const rasterSurfaces=new WeakMap();
+function spriteSurface(runs){if(rasterSurfaces.has(runs))return rasterSurfaces.get(runs);let result=null;
+try{const left=Math.min(...runs.map(r=>r[0])),top=Math.min(...runs.map(r=>r[1])),right=Math.max(...runs.map(r=>r[0]+r[2])),bottom=Math.max(...runs.map(r=>r[1]+1)),w=right-left,h=bottom-top;
+const image=typeof OffscreenCanvas==='function'?new OffscreenCanvas(w,h):typeof document!=='undefined'?document.createElement('canvas'):null;
+if(image){image.width=w;image.height=h;const c=image.getContext('2d');if(c){for(const [x,y,n,col] of runs){c.fillStyle=col;c.fillRect(x-left,y-top,n,1)}result={image,left,top}}}}
+catch{}rasterSurfaces.set(runs,result);return result}
+function drawTile(c,runs,x,y,angle=0,scale=1){c.save();c.translate(Math.round(x),Math.round(y));c.rotate(angle);const raster=scale===1&&typeof c.drawImage==='function'?spriteSurface(runs):null;if(raster){c.imageSmoothingEnabled=false;c.drawImage(raster.image,raster.left,raster.top)}else for(const [a,b,n,col] of runs)pxRect(c,a*scale,b*scale,n*scale,scale,col);c.restore()}
 const shipTiles=new Map(),foeTiles=new Map();
 export const SHIP_VISUALS=['Conejo estelar','Delfín de lluvia','Pingüino carguero','Gata lunar','Cohete de feria','Dragón meteoro','Carrusel feérico','Tanuki orbital'];
 function makeShip(id,frame){const p=new PixelTile(48),col=SHIPS[id].color,f=frame%4,hot='#52d9ff',dark=pxMix(col,PX_INK,.5),shine=pxMix(col,PX_WHITE,.5);
@@ -170,7 +177,9 @@ if(h){envDisk(c,x,y+34,48,29,low);envR(c,x-4,y-8,8,30,low);envR(c,x-12,y+5,24,24
 if(h){for(let i=-1;i<6;i++){const x=i*108-envMod(t*22,108)+sector*9;landmark(c,world,x,263-((i+sector+10)%3)*3,t,sector)}envR(c,0,266,480,4,p[0]);for(let i=0;i<48;i++){let x=envMod(i*11-t*37,480);envR(c,x,265-(i%3),3,1,p[3])}}
 else{for(let i=-1;i<5;i++){const y=i*91+envMod(t*27,91)+sector*9;landmark(c,world,12,y+35,t,sector,-1);landmark(c,world,468,y+60,t,sector,1)}}
 }
-export function premiumBell(c,x,y,color,t){const p=new PixelTile(24),col=({pink:'#ec79b1',gold:'#e9ae4a',green:'#73d68b',blue:'#66c9ef',white:'#e4f2f4',violet:'#b49af5'})[color]||PX_GOLD;const frame=Math.floor(t*9)%4,w=[7,6,5,6][frame];p.jewel(0,-1,w,7,col);p.rect(-w,-1,w*2+1,5,col);p.rect(-w-1,3,w*2+3,2,PX_INK);p.rect(-w,3,w*2+1,1,PX_WHITE);p.jewel(0,5,3,2,PX_GOLD);p.jewel(0,-8,2,2,PX_GOLD);p.rect(-w+2,-4,2,5,pxMix(col,PX_WHITE,.65));if(color==='rainbow'){const stripe=['#ff8fa8','#ffca71','#93e1a2','#79d9ee','#ae9ce8'];for(let j=0;j<5;j++)p.rect(-w+1,-4+j,w*2-1,1,stripe[(j+frame)%5]);p.star(w+3,-5,3,PX_WHITE)}else if(frame===0)p.star(w+4,-5,3,PX_WHITE);drawTile(c,p.runs(),x,y+Math.sin(t*7)*2)}
+const bellTiles=new Map();
+function makeBell(color,frame){const p=new PixelTile(24),col=({pink:'#ec79b1',gold:'#e9ae4a',green:'#73d68b',blue:'#66c9ef',white:'#e4f2f4',violet:'#b49af5'})[color]||PX_GOLD;const w=[7,6,5,6][frame];p.jewel(0,-1,w,7,col);p.rect(-w,-1,w*2+1,5,col);p.rect(-w-1,3,w*2+3,2,PX_INK);p.rect(-w,3,w*2+1,1,PX_WHITE);p.jewel(0,5,3,2,PX_GOLD);p.jewel(0,-8,2,2,PX_GOLD);p.rect(-w+2,-4,2,5,pxMix(col,PX_WHITE,.65));if(color==='rainbow'){const stripe=['#ff8fa8','#ffca71','#93e1a2','#79d9ee','#ae9ce8'];for(let j=0;j<5;j++)p.rect(-w+1,-4+j,w*2-1,1,stripe[(j+frame)%5]);p.star(w+3,-5,3,PX_WHITE)}else if(frame===0)p.star(w+4,-5,3,PX_WHITE);return p.runs()}
+export function premiumBell(c,x,y,color,t){const frame=Math.floor(t*9)%4,key=color+':'+frame;if(!bellTiles.has(key))bellTiles.set(key,makeBell(color,frame));drawTile(c,bellTiles.get(key),x,y+Math.sin(t*7)*2)}
 export function premiumFx(c,f){const n=Math.max(1,Math.ceil(f.life*10)),x=f.x,y=f.y;envR(c,x-n,y-1,n*2+1,3,PX_INK);envR(c,x-1,y-n,3,n*2+1,PX_INK);envR(c,x-n+1,y,n*2-1,1,f.color);envR(c,x,y-n+1,1,n*2-1,f.color);envR(c,x,y,1,1,PX_WHITE);if(f.life>.24){envR(c,x+3,y-3,2,2,f.color);envR(c,x-4,y+2,2,1,PX_GOLD)}}
 export function premiumShot(c,s,h){const x=s.x,y=s.y,col=s.color||PX_GOLD,wide=s.kind==='heavy'||s.kind==='combo',len=wide?14:10,w=wide?5:3;envR(c,x-(h?len/2:w/2),y-(h?w/2:len/2),h?len:w,h?w:len,PX_INK);envR(c,x-(h?len/2-2:1),y-(h?1:len/2-2),h?len-3:3,h?3:len-3,col);envR(c,x-(h?2:0),y-(h?0:2),h?5:1,h?1:5,PX_WHITE)}
 // Boss detailing is attached to each original silhouette, with its own motif, not a new collision shape.
