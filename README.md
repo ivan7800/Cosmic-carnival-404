@@ -1,4 +1,4 @@
-# COSMIC CARNIVAL-404 v1.0.0-rc.3 — Complete Edition
+# COSMIC CARNIVAL-404 v1.0.0-rc.4 — Complete Edition
 
 12 mundos, 36 sectores, 18 encuentros con jefes, 60 tipos de enemigos, 8 naves y 6 campanas. Campaña horizontal/vertical con cooperativo local, desbloqueo persistente de mundos y recuperación de recursos entre mundos. 18 siluetas de jefe y secuencias diferenciadas de dos fases, construidas con 23 patrones reutilizables. Objetivos terrestres (torreta, búnker, relé) con daño separado y recompensas. Los escenarios usan 12 familias de decoración original con variaciones por sector.
 
@@ -32,3 +32,6 @@ Visual update only: engine, campaign, hitboxes, controls and music remain byte-f
 
 ## RC3 — The Ultimate Carnival
 See CARNIVAL.md for 36 optional carnival events, bell chains, rainbow bells, boss warnings and cosmetic breaks, endings and optional vibration. Scores differ from RC2.
+
+## RC4 — Final Polish
+See FINAL-POLISH.md. Cached raster sprites and bells, safe controller edge actions, explicit PWA updates and regression checks.

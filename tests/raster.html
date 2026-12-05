@@ -1,0 +1,19 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><title>RC4 sprite regression and drawing cost</title><body data-result="pending"><pre id="log"></pre><script type="module">
+import {SHIPS,ENEMIES,BOSSES} from '../src/engine.js';
+import {premiumShip,premiumEnemy,premiumBoss,premiumBell} from '../src/premium-art.js';
+const canvas=()=>{const c=document.createElement('canvas');c.width=128;c.height=128;return c.getContext('2d',{willReadFrequently:true})};
+const a=canvas(),b=canvas();let calls=0,rects=0,frames=0;
+const draw=a.drawImage.bind(a),fill=b.fillRect.bind(b);
+a.drawImage=(...args)=>{calls++;return draw(...args)};
+b.drawImage=undefined;b.fillRect=(...args)=>{rects++;return fill(...args)};
+const compare=(paint,name)=>{a.clearRect(0,0,128,128);b.clearRect(0,0,128,128);paint(a);paint(b);const x=a.getImageData(0,0,128,128).data,y=b.getImageData(0,0,128,128).data;let delta=0;for(let i=0;i<x.length;i++)if(x[i]!==y[i])delta++;if(delta!==0)throw Error(name+' pixel difference '+delta);frames++};
+try{
+for(let id=0;id<SHIPS.length;id++)for(let f=0;f<4;f++)for(const h of [false,true])compare(c=>premiumShip(c,{ship:id,p:{x:64,y:64}},h,f/12+.001),'ship '+id);
+for(const kind of Object.keys(ENEMIES))for(let f=0;f<4;f++)for(const h of [false,true])compare(c=>premiumEnemy(c,{kind,x:64,y:64,t:f/8+.001},h),'enemy '+kind);
+for(const d of BOSSES)for(let f=0;f<4;f++)for(const rage of [false,true])compare(c=>premiumBoss(c,{kind:d.id,r:d.r,x:64,y:64,t:f/6+.001,hp:rage?d.hp*.3:d.hp,max:d.hp,rage,flash:0}),'boss '+d.id);
+for(const color of ['gold','pink','green','blue','white','violet','rainbow'])for(let f=0;f<4;f++)compare(c=>premiumBell(c,64,64,color,f/9+.001),'bell '+color);
+if(calls!==frames||rects<=calls)throw Error('cache did not reduce drawing calls '+calls+' '+rects);
+document.querySelector('#log').textContent=frames+' exact RGBA sprite comparisons; '+rects+' fallback rectangle calls vs '+calls+' cached drawImage calls; '+(rects/calls).toFixed(1)+'x fewer sprite draw calls (not FPS)';
+document.body.dataset.result='pass'
+}catch(e){document.querySelector('#log').textContent=String(e);document.body.dataset.result='fail'}
+</script></body></html>

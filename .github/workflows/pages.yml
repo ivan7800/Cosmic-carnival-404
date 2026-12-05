@@ -48,6 +48,13 @@ jobs:
           for i in {1..20}; do curl -fsS http://127.0.0.1:8087/tests/carnival-render.html >/dev/null && break; sleep 1; done
           node tests/chrome-wait.mjs http://127.0.0.1:8087/tests/carnival-render.html
           google-chrome --headless --no-sandbox --disable-dev-shm-usage --virtual-time-budget=10000 --window-size=1024,2520 --screenshot=dist/CARNIVAL-RC3.png http://127.0.0.1:8087/tests/carnival-render.html
+      - name: Verify raster cache exact pixels and drawing cost
+        run: |
+          python -m http.server 8088 > /tmp/cosmic-raster.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8088/tests/raster.html >/dev/null && break; sleep 1; done
+          node tests/chrome-wait.mjs http://127.0.0.1:8088/tests/raster.html
       - name: Smoke test actual menu
         run: |
           python -m http.server 8081 > /tmp/cosmic-menu-http.log 2>&1 &

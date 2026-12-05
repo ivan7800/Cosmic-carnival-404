@@ -55,3 +55,10 @@
 - 36 optional carnival events, seven-second bell chains and rainbow bonus, co-op chain rewards.
 - Boss dialogue, warning, two cosmetic break phases and defeat effects; ending panels and optional haptics.
 - Actual Canvas encounter render checks and contact sheet.
+
+## 1.0.0-rc.4 — Final Polish
+- Cache sprite rasters and bell animation tiles; keep rectangle fallback.
+- Require fresh controller bomb/power presses after pause, start and focus loss; suppress Escape repeat.
+- Defer newly spawned collectibles until the next simulation tick. Skip hidden-page frame work.
+- Explicit menu PWA activation, cache reload, focus and narrow-layout improvements.
+- Exact RGBA and draw-call comparison in Chrome.
