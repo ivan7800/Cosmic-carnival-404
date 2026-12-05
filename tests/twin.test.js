@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {Game,STEP,BOSSES,MODES} from '../src/engine.js';
 function ticks(g,t,input={}){for(let i=0;i<Math.ceil(t/STEP);i++){g.step(STEP,input);g.drain()}}
-test('four modes',()=>assert.deepEqual(MODES,['campaign','training','bossrush','survival']));
+test('five modes',()=>assert.deepEqual(MODES,['campaign','arcade','training','bossrush','survival']));
 test('formation requires both inputs and proximity',()=>{let g=new Game(0,'normal',1);g.second.p.y=170;ticks(g,.9,{link:true,p2:{link:true}});assert.ok(g.link>.6);ticks(g,.3,{link:true});assert.ok(g.link<.75);g.second.p.x=300;ticks(g,1,{link:true,p2:{link:true}});assert.equal(g.link,0)});
 test('combo fires once with shared owner and cooldown',()=>{let g=new Game(0,'normal',1);g.second.p.y=170;ticks(g,1.3,{link:true,p2:{link:true}});assert.ok(g.shots.some(s=>s.kind==='combo'&&s.owner===0));assert.ok(g.linkCool>4);assert.ok(g.comboFlash>0)});
 test('rescue by surviving partner, no free revival at distance',()=>{let g=new Game(0,'normal',1);g.second.hp=0;g.second.p.x=300;ticks(g,2.1,{link:true});assert.equal(g.second.hp,0);g.second.p.x=g.p.x;g.second.p.y=g.p.y+12;ticks(g,2.1,{link:true});assert.equal(g.second.hp,1);assert.equal(g.rescueCount,1);assert.ok(g.second.p.inv>2)});

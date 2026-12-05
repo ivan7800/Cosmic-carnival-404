@@ -1,0 +1,9 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {Game,STEP} from '../src/engine.js';import {STORY,ACHIEVEMENTS,earned,leaderboardKey,updateBoard,galleryEntries} from '../src/deluxe.js';
+test('story covers all worlds',()=>assert.equal(STORY.length,12));
+test('gallery covers all 86 entries',()=>{let e=galleryEntries();assert.equal(e.length,86);assert.equal(e.filter(x=>x.type==='enemy').length,60);assert.equal(e.filter(x=>x.type==='boss').length,18)});
+test('arcade always starts first world and does not restore lives',()=>{let g=new Game(0,'normal',null,7,'arcade');assert.equal(g.phase,0);g.next();g.next();g.hp=1;g.bombs=0;g.next();assert.equal(g.hp,1);assert.equal(g.bombs,0);assert.ok(!g.drain().includes('worldclear'))});
+test('achievements unique, training excluded',()=>{assert.equal(new Set(ACHIEVEMENTS.map(a=>a[0])).size,14);let g=new Game();g.stats.kills=100;assert.ok(earned(g).includes('hunter'));g.mode='training';assert.deepEqual(earned(g),[])});
+test('leaderboards segregate difficulty, mode and team',()=>assert.equal(new Set(['easy','normal','hard'].flatMap(d=>[false,true].map(c=>leaderboardKey('arcade',d,c)))).size,6));
+test('leaderboard bounded sorted and validates score',()=>{let b=[];for(let i=0;i<9;i++)b=updateBoard(b,{score:i,seconds:20});assert.deepEqual(b.map(e=>e.score),[8,7,6,5,4]);assert.deepEqual(updateBoard(b,{score:NaN}),b)});
+test('secret alternate route changes wave size and grants collectible',()=>{let g=new Game(0,'normal',null,1);g.clock=5;g.step(STEP,{surface:true,power:true});assert.equal(g.route,'bonus');assert.ok(g.items.some(x=>x.secret));assert.ok(g.score>=200);g.next();assert.equal(g.route,'standard')});
+test('secret pickup updates statistics',()=>{let g=new Game();g.pickup(g,{color:'violet',secret:true});assert.equal(g.stats.secrets,1);assert.ok(earned(g).includes('secret'))});

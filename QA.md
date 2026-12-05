@@ -1,3 +1,3 @@
-# QA v0.7.0
+# QA v0.8.0
 
-Validación: pruebas Node, render de los 36 sectores, menú de los cuatro modos, síntesis real OfflineAudioContext y generación de HTML autónomo. REA CLI no disponible, documentación CLI consultada. Pendiente escuchar la banda sonora completa y probar hardware real (móvil, mandos, altavoces), balance de campaña y despliegue Pages.
+Validación mediante pruebas de motor, modos, galería, logros, clasificación, desvíos y menú en Chrome, más audio y render existentes. Los desvíos son variantes de oleadas, no mapas separados. Pendiente aceptación manual de campaña, arte, sonido, hardware y accesibilidad móvil. REA no ejecutado.

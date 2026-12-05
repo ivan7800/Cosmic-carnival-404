@@ -1,7 +1,7 @@
 name: Quality and Pages
 on:
   push:
-    branches: [main, audio-v070]
+    branches: [main, deluxe-v080]
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,7 +20,7 @@ jobs:
           node-version: '22'
       - run: npm test
       - run: python build-standalone.py && git diff --exit-code -- JUGAR.html
-      - run: node --check src/art.js && node --check src/main.js && node --check src/audio.js
+      - run: node --check src/art.js && node --check src/main.js && node --check src/audio.js && node --check src/deluxe.js
       - name: Real Canvas smoke test (Chrome)
         run: |
           python -m http.server 8080 > /tmp/cosmic-http.log 2>&1 &

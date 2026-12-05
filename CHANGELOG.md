@@ -31,3 +31,7 @@
 - 24 partituras originales, transición cruzada, capas adaptativas, ocho efectos de disparo y percusión sintetizada.
 - Mezclador persistente de música y efectos, pausa y mute.
 - Pruebas de partituras, eventos y síntesis Web Audio real.
+
+## 0.8.0 — Arcade Deluxe
+- Historia y Arcade clásico, 12 diálogos de mundo, galería de 86 entradas, 14 logros, clasificación local por dificultad y equipo.
+- Desvíos de bonificación con oleadas adicionales, CRT opcional y pantalla completa con conservación de aspecto.
