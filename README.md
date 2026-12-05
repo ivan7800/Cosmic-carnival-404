@@ -1,4 +1,4 @@
-# COSMIC CARNIVAL-404 v0.1.0
+# COSMIC CARNIVAL-404 v0.2.0
 
 Prototipo arcade original inspirado en el género cute-'em-up. No incluye ROM, personajes, imágenes, música ni código de los juegos de referencia.
 
@@ -13,7 +13,7 @@ Subir el contenido de esta carpeta a un repositorio nuevo, rama `main`. En Setti
 
 ## Arquitectura
 - `src/engine.js`: simulación determinista de paso fijo, oleadas, proyectiles y colisiones.
-- `src/art.js`: renderizado de arte original provisional, 480×270.
+- `src/art.js`: renderizado de arte pixel original, tres fondos con parallax, sprites diferenciados y HUD, 480×270.
 - `src/main.js`: entrada, UI, audio sintetizado y récord local.
 - `sw.js`: caché PWA; `manifest.webmanifest`: manifiesto.
 - `JUGAR.html`: copia autónoma generada con `python build-standalone.py` (sin PWA).
@@ -21,4 +21,4 @@ Subir el contenido de esta carpeta a un repositorio nuevo, rama `main`. En Setti
 ## Verificación
 `npm test` (Node 22): pruebas unitarias. `python tests/browser.py` requiere Playwright y Chromium instalado; prueba la versión HTTP y offline.
 
-Estado: prototipo, no versión final. Pruebas unitarias 11/11. Smoke UI Chromium con código incrustado: inicio, render, teclado, pausa y audio sin excepciones. Navegación HTTP local bloqueada por política del entorno de pruebas; PWA/offline y despliegue no comprobados. Mando físico y táctil no comprobados. REA no ejecutado (CLI ausente y Node local 22.16 inferior al mínimo indicado en la documentación de REA). No se ha publicado en GitHub. Gráficos y música provisionales, sin cooperativo, modos adicionales ni campaña de doce mundos.
+Estado: v0.2.0, prototipo visual. Motor, colisiones y campaña conservados. Arte original dibujado por código, sin recursos de terceros. Verificar Actions para resultados; pendiente aceptación visual humana, mando físico y campaña completa. REA no ejecutado.

@@ -1,7 +1,7 @@
 name: Quality and Pages
 on:
   push:
-    branches: [main]
+    branches: [main, art-v020]
   workflow_dispatch:
 permissions:
   contents: read
@@ -19,12 +19,18 @@ jobs:
         with:
           node-version: '22'
       - run: npm test
+      - run: python build-standalone.py && git diff --exit-code -- JUGAR.html
+      - run: node --check src/art.js && node --check src/main.js
       - uses: actions/configure-pages@v5
-      - run: mkdir public && cp index.html style.css manifest.webmanifest icon.svg sw.js public/ && cp -r src public/
+        if: github.ref == 'refs/heads/main'
+      - if: github.ref == 'refs/heads/main'
+        run: mkdir public && cp index.html style.css manifest.webmanifest icon.svg sw.js public/ && cp -r src public/
       - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main'
         with:
           path: public
   deploy:
+    if: github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     environment:
