@@ -8,6 +8,6 @@ test('vertical fire',()=>{let g=new Game();g.next();g.step(STEP,{fire:true});ass
 test('energy upgrade requires three',()=>{let g=new Game();g.energy=2;g.step(STEP,{power:true});assert.equal(g.level,0);g.energy=3;g.step(STEP,{power:true});assert.equal(g.level,1);assert.equal(g.energy,0)});
 test('bomb clears bullets and damages enemies',()=>{let g=new Game();g.spawn('tank',0,1);g.hostile.push({x:100,y:100,vx:0,vy:0});g.step(STEP,{bomb:true});assert.equal(g.hostile.length,0);assert.equal(g.bombs,2);assert.equal(g.enemies.length,0);assert.equal(g.score,250)});
 test('invulnerability and defeat',()=>{let g=new Game();g.p.inv=0;g.hurt();g.hurt();assert.equal(g.hp,2);g.p.inv=0;g.hurt();g.p.inv=0;g.hurt();assert.equal(g.status,'lost')});
-test('boss victory and score',()=>{let g=new Game();g.next();g.next();g.boss.hp=1;g.step(STEP,{bomb:true});assert.equal(g.status,'won');assert.equal(g.score,2500)});
+test('boss victory and score',()=>{let g=new Game();g.next();g.next();g.boss.hp=1;g.step(STEP,{bomb:true});assert.equal(g.phase,3);assert.equal(g.status,'playing');assert.equal(g.score,2500)});
 test('determinism',()=>{let a=new Game(),b=new Game();advance(a,10,{fire:true});advance(b,10,{fire:true});assert.deepEqual(a,b)});
 test('defeat freezes simulation',()=>{let g=new Game();g.status='lost';let t=g.time;advance(g,1,{fire:true});assert.equal(g.time,t)});

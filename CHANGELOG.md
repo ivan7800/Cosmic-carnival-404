@@ -11,3 +11,8 @@
 - Ocho armas, ocho naves, seis pickups, quince patrones enemigos, tres jefes obligatorios y cooperativo local.
 - Selección de P2, controles separados y vida/bombas independientes, puntuación compartida.
 - Nuevas pruebas de armas, IA, jefes, co-op y render. Balance y hardware pendientes.
+
+## 0.4.0 — The Twelve Worlds
+- Campaña de 12 mundos, 36 sectores, 18 jefes, 60 enemigos, desbloqueo de mundos y recuperación entre mundos.
+- 12 familias de decoración temática y cinco familias de ataques de jefe. Pruebas de progresión acelerada y renderizado de todos los sectores.
+- Duración y equilibrio humano pendientes.

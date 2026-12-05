@@ -1,3 +1,3 @@
-# QA — Squadron Legends
+# QA v0.4.0
 
-Validation gate: npm test, standalone reproducibility, JavaScript syntax, headless Chrome rendering; deploy only from main. First two bosses are progression gates rather than timed transitions. Solo and local co-op share the same authored waves and score; life, bombs, energy and weapons are independent. Hardware controllers, manual playthrough and final difficulty balance require human verification. No REA execution claimed. Pages requires repository-level enablement.
+Pruebas: estructura de campaña, cobertura de enemigos, progresión acelerada de los 36 sectores, comportamiento de jefes, oleadas, render de cada sector y Chrome real. El test de progresión reduce vida de los jefes para verificar estados, no certifica balance ni duración. Pendientes: campaña jugada de principio a fin, mandos físicos, revisión artística, PWA y Pages. REA no ejecutado.

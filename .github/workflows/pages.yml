@@ -1,7 +1,7 @@
 name: Quality and Pages
 on:
   push:
-    branches: [main, squadron-v030]
+    branches: [main, worlds-v040]
   workflow_dispatch:
 permissions:
   contents: read
@@ -27,7 +27,7 @@ jobs:
           server=$!
           trap 'kill "$server" 2>/dev/null || true' EXIT
           for i in {1..20}; do curl -fsS http://127.0.0.1:8080/tests/render.html >/dev/null && break; sleep 1; done
-          google-chrome --headless --no-sandbox --disable-dev-shm-usage --virtual-time-budget=4000 --dump-dom http://127.0.0.1:8080/tests/render.html > /tmp/cosmic-smoke.html
+          google-chrome --headless --no-sandbox --disable-dev-shm-usage --virtual-time-budget=12000 --dump-dom http://127.0.0.1:8080/tests/render.html > /tmp/cosmic-smoke.html
           cat /tmp/cosmic-smoke.html
           grep -q 'data-result="pass"' /tmp/cosmic-smoke.html
       - uses: actions/configure-pages@v5
